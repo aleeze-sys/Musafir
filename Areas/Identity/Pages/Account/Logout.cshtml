@@ -3,19 +3,23 @@
 @{
     ViewData["Title"] = "Log out";
 }
-
-<header>
-    <h1>@ViewData["Title"]</h1>
-    @{
-        if (User.Identity?.IsAuthenticated ?? false)
+<section class="container py-5">
+    <div class="mx-auto p-4 p-md-5 bg-white border rounded-4 shadow-sm" style="max-width:560px;">
+        <span class="badge text-bg-warning mb-3">Musafir account</span>
+        <h1 class="h3 mb-2">Log out of Musafir?</h1>
+        @if (User.Identity?.IsAuthenticated ?? false)
         {
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
-                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
+            <p class="text-secondary mb-4">You are currently signed in. You can safely end this session below.</p>
+            <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                <button type="submit" class="btn btn-brand">Log out</button>
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-light border ms-2">Stay signed in</a>
             </form>
         }
         else
         {
-            <p>You have successfully logged out of the application.</p>
+            <p class="text-secondary mb-4">You have successfully logged out of the application.</p>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-brand">Log in again</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-light border ms-2">Back to home</a>
         }
-    }
-</header>
+    </div>
+</section>

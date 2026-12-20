@@ -1,0 +1,827 @@
+{
+  "lastReviewed": "2026-12-20",
+  "comment": "EDIT THIS FILE to keep fares and services accurate. Every row is a planning estimate compiled from general knowledge of Pakistani operators, NOT a live quote. Verify each row against the operator before launch. 'fare' is [min, max] PKR per person. 'hours' is typical door-to-terminal time. 'months' (optional) limits a service to those months (1-12). A route that is not listed here is never shown.",
+  "providers": {
+    "daewoo": {
+      "name": "Daewoo Express",
+      "url": "https://www.daewoo.com.pk/"
+    },
+    "faisal": {
+      "name": "Faisal Movers",
+      "url": "https://www.faisalmovers.com/"
+    },
+    "natco": {
+      "name": "NATCO",
+      "url": "https://natco.gov.pk/"
+    },
+    "bookme": {
+      "name": "Bookme.pk",
+      "url": "https://bookme.pk/"
+    },
+    "pia": {
+      "name": "PIA",
+      "url": "https://www.piac.com.pk/"
+    },
+    "airblue": {
+      "name": "Airblue",
+      "url": "https://www.airblue.com/"
+    },
+    "airsial": {
+      "name": "AirSial",
+      "url": "https://airsial.com/"
+    },
+    "flyjinnah": {
+      "name": "Fly Jinnah",
+      "url": "https://flyjinnah.com/"
+    },
+    "serene": {
+      "name": "Serene Air",
+      "url": "https://www.sereneair.com/"
+    },
+    "pakrail": {
+      "name": "Pakistan Railways",
+      "url": "https://www.pakrail.gov.pk/"
+    },
+    "careem": {
+      "name": "Careem",
+      "url": "https://www.careem.com/"
+    },
+    "indrive": {
+      "name": "inDrive",
+      "url": "https://indrive.com/"
+    }
+  },
+  "airports": {
+    "Lahore": {
+      "code": "LHE",
+      "name": "Allama Iqbal International Airport",
+      "transferMin": 30,
+      "transferFare": [ 800, 1800 ]
+    },
+    "Islamabad": {
+      "code": "ISB",
+      "name": "Islamabad International Airport",
+      "transferMin": 55,
+      "transferFare": [ 2500, 4500 ]
+    },
+    "Rawalpindi": {
+      "code": "ISB",
+      "name": "Islamabad International Airport",
+      "transferMin": 60,
+      "transferFare": [ 2800, 4800 ]
+    },
+    "Karachi": {
+      "code": "KHI",
+      "name": "Jinnah International Airport",
+      "transferMin": 35,
+      "transferFare": [ 900, 2200 ]
+    },
+    "Peshawar": {
+      "code": "PEW",
+      "name": "Bacha Khan International Airport",
+      "transferMin": 30,
+      "transferFare": [ 800, 1800 ]
+    },
+    "Quetta": {
+      "code": "UET",
+      "name": "Quetta International Airport",
+      "transferMin": 25,
+      "transferFare": [ 700, 1500 ]
+    },
+    "Multan": {
+      "code": "MUX",
+      "name": "Multan International Airport",
+      "transferMin": 30,
+      "transferFare": [ 800, 1600 ]
+    },
+    "Faisalabad": {
+      "code": "LYP",
+      "name": "Faisalabad International Airport",
+      "transferMin": 35,
+      "transferFare": [ 900, 1800 ]
+    },
+    "Sialkot": {
+      "code": "SKT",
+      "name": "Sialkot International Airport",
+      "transferMin": 40,
+      "transferFare": [ 1200, 2200 ]
+    },
+    "Skardu": {
+      "code": "KDU",
+      "name": "Skardu Airport",
+      "transferMin": 20,
+      "transferFare": [ 800, 1500 ]
+    },
+    "Gilgit": {
+      "code": "GIL",
+      "name": "Gilgit Airport",
+      "transferMin": 20,
+      "transferFare": [ 700, 1400 ]
+    },
+    "Chitral": {
+      "code": "CJL",
+      "name": "Chitral Airport",
+      "transferMin": 10,
+      "transferFare": [ 400, 900 ]
+    },
+    "Gwadar": {
+      "code": "GWD",
+      "name": "New Gwadar International Airport",
+      "transferMin": 40,
+      "transferFare": [ 1500, 3000 ]
+    },
+    "Rahim Yar Khan": {
+      "code": "RYK",
+      "name": "Shaikh Zayed International Airport",
+      "transferMin": 30,
+      "transferFare": [ 800, 1600 ]
+    },
+    "Bahawalpur": {
+      "code": "BHV",
+      "name": "Bahawalpur Airport",
+      "transferMin": 25,
+      "transferFare": [ 600, 1400 ]
+    }
+  },
+  "services": [
+    {
+      "from": "Lahore",
+      "to": "Islamabad",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 4.5,
+      "fare": [ 1900, 3200 ],
+      "note": "Frequent departures on the M-2 motorway."
+    },
+    {
+      "from": "Lahore",
+      "to": "Islamabad",
+      "mode": "bus",
+      "operator": "Faisal Movers",
+      "provider": "faisal",
+      "hours": 4.5,
+      "fare": [ 1700, 2800 ],
+      "note": "Frequent departures on the M-2 motorway."
+    },
+    {
+      "from": "Lahore",
+      "to": "Rawalpindi",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 4.5,
+      "fare": [ 1900, 3200 ],
+      "note": "Frequent departures on the M-2 motorway."
+    },
+    {
+      "from": "Lahore",
+      "to": "Rawalpindi",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 5.5,
+      "fare": [ 800, 3200 ],
+      "note": "Several daily trains; economy to AC business."
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Islamabad",
+      "mode": "local",
+      "operator": "Taxi / Careem / Metro Bus",
+      "provider": "careem",
+      "hours": 0.75,
+      "fare": [ 300, 1500 ],
+      "note": "Twin cities, about 15 km apart."
+    },
+
+    {
+      "from": "Lahore",
+      "to": "Faisalabad",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 3.5,
+      "fare": [ 1200, 1900 ],
+      "note": "Frequent departures via the M-3 and Faisalabad Road."
+    },
+    {
+      "from": "Lahore",
+      "to": "Faisalabad",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 3.5,
+      "fare": [ 400, 1500 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Multan",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 5.0,
+      "fare": [ 1700, 2800 ],
+      "note": "Via the M-3 / M-4 motorways."
+    },
+    {
+      "from": "Lahore",
+      "to": "Multan",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 5.5,
+      "fare": [ 700, 3000 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Sialkot",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 3.0,
+      "fare": [ 1000, 1700 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Sialkot",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 3.5,
+      "fare": [ 300, 1200 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Peshawar",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 8.0,
+      "fare": [ 3000, 4800 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Peshawar",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 9.5,
+      "fare": [ 1000, 4500 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Karachi",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 18.0,
+      "fare": [ 5500, 9000 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Karachi",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 19.0,
+      "fare": [ 3000, 14000 ],
+      "note": "Green Line is the fastest; economy to AC sleeper classes."
+    },
+    {
+      "from": "Lahore",
+      "to": "Karachi",
+      "mode": "flight",
+      "operator": "PIA / Airblue / AirSial / Fly Jinnah",
+      "provider": "pia",
+      "hours": 1.9,
+      "fare": [ 20000, 48000 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Bahawalpur",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 7.0,
+      "fare": [ 2200, 3500 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Rahim Yar Khan",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 9.5,
+      "fare": [ 3000, 4800 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Sahiwal",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 2.5,
+      "fare": [ 800, 1400 ]
+    },
+    {
+      "from": "Lahore",
+      "to": "Quetta",
+      "mode": "flight",
+      "operator": "PIA",
+      "provider": "pia",
+      "hours": 2.0,
+      "fare": [ 26000, 55000 ],
+      "note": "Limited frequency; often routed via another city."
+    },
+
+    {
+      "from": "Islamabad",
+      "to": "Faisalabad",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 5.5,
+      "fare": [ 2000, 3300 ]
+    },
+    {
+      "from": "Islamabad",
+      "to": "Multan",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 8.0,
+      "fare": [ 3000, 4800 ]
+    },
+    {
+      "from": "Islamabad",
+      "to": "Peshawar",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 2.75,
+      "fare": [ 1000, 1800 ],
+      "note": "Via the M-1 motorway."
+    },
+    {
+      "from": "Islamabad",
+      "to": "Peshawar",
+      "mode": "bus",
+      "operator": "Faisal Movers",
+      "provider": "faisal",
+      "hours": 2.75,
+      "fare": [ 900, 1600 ],
+      "note": "Via the M-1 motorway."
+    },
+    {
+      "from": "Islamabad",
+      "to": "Karachi",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 21.0,
+      "fare": [ 6500, 10000 ]
+    },
+    {
+      "from": "Islamabad",
+      "to": "Karachi",
+      "mode": "flight",
+      "operator": "PIA / Airblue / AirSial / Fly Jinnah",
+      "provider": "pia",
+      "hours": 2.1,
+      "fare": [ 22000, 52000 ]
+    },
+    {
+      "from": "Islamabad",
+      "to": "Quetta",
+      "mode": "flight",
+      "operator": "PIA",
+      "provider": "pia",
+      "hours": 1.8,
+      "fare": [ 24000, 50000 ]
+    },
+    {
+      "from": "Islamabad",
+      "to": "Murree",
+      "mode": "bus",
+      "operator": "Local coaches / vans",
+      "provider": "bookme",
+      "hours": 1.75,
+      "fare": [ 300, 800 ]
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Murree",
+      "mode": "bus",
+      "operator": "Local coaches / vans",
+      "provider": "bookme",
+      "hours": 1.75,
+      "fare": [ 250, 700 ]
+    },
+    {
+      "from": "Islamabad",
+      "to": "Abbottabad",
+      "mode": "bus",
+      "operator": "Daewoo / Faisal Movers / local",
+      "provider": "bookme",
+      "hours": 2.25,
+      "fare": [ 600, 1500 ]
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Abbottabad",
+      "mode": "bus",
+      "operator": "Local coaches",
+      "provider": "bookme",
+      "hours": 2.5,
+      "fare": [ 500, 1200 ]
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Peshawar",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 4.5,
+      "fare": [ 350, 1800 ]
+    },
+
+    {
+      "from": "Islamabad",
+      "to": "Skardu",
+      "mode": "flight",
+      "operator": "PIA / AirSial",
+      "provider": "pia",
+      "hours": 1.2,
+      "fare": [ 17000, 42000 ],
+      "note": "Weather-dependent; cancellations are common, so keep a spare day."
+    },
+    {
+      "from": "Islamabad",
+      "to": "Gilgit",
+      "mode": "flight",
+      "operator": "PIA",
+      "provider": "pia",
+      "hours": 1.0,
+      "fare": [ 15000, 36000 ],
+      "note": "Weather-dependent."
+    },
+    {
+      "from": "Islamabad",
+      "to": "Chitral",
+      "mode": "flight",
+      "operator": "PIA",
+      "provider": "pia",
+      "hours": 1.0,
+      "fare": [ 13000, 28000 ],
+      "note": "Weather-dependent."
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Skardu",
+      "mode": "bus",
+      "operator": "NATCO / private Karakoram coaches",
+      "provider": "natco",
+      "hours": 24.0,
+      "fare": [ 4500, 8500 ],
+      "note": "Overnight service on the Karakoram Highway. Road closures can add many hours."
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Gilgit",
+      "mode": "bus",
+      "operator": "NATCO / private Karakoram coaches",
+      "provider": "natco",
+      "hours": 15.0,
+      "fare": [ 3500, 6000 ],
+      "note": "Overnight service on the Karakoram Highway."
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Hunza",
+      "mode": "bus",
+      "operator": "NATCO / private Karakoram coaches",
+      "provider": "natco",
+      "hours": 19.0,
+      "fare": [ 4200, 7000 ],
+      "note": "Overnight service on the Karakoram Highway."
+    },
+    {
+      "from": "Gilgit",
+      "to": "Skardu",
+      "mode": "bus",
+      "operator": "Local coaches / vans",
+      "provider": "bookme",
+      "hours": 6.0,
+      "fare": [ 1500, 3000 ],
+      "note": "Via the Gilgit-Skardu road."
+    },
+    {
+      "from": "Gilgit",
+      "to": "Hunza",
+      "mode": "bus",
+      "operator": "Local coaches / vans",
+      "provider": "bookme",
+      "hours": 2.5,
+      "fare": [ 600, 1500 ]
+    },
+    {
+      "from": "Skardu",
+      "to": "Khaplu",
+      "mode": "bus",
+      "operator": "Local vans",
+      "provider": "bookme",
+      "hours": 2.5,
+      "fare": [ 600, 1500 ]
+    },
+    {
+      "from": "Gilgit",
+      "to": "Astore",
+      "mode": "bus",
+      "operator": "Local vans",
+      "provider": "bookme",
+      "hours": 3.5,
+      "fare": [ 800, 1800 ]
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Naran",
+      "mode": "bus",
+      "operator": "Local coaches / vans",
+      "provider": "bookme",
+      "hours": 8.0,
+      "fare": [ 1800, 3500 ],
+      "months": [ 5, 6, 7, 8, 9, 10 ],
+      "note": "Seasonal; Kaghan road conditions vary with snow and landslides."
+    },
+    {
+      "from": "Islamabad",
+      "to": "Mingora",
+      "mode": "bus",
+      "operator": "Daewoo / Faisal Movers / NATCO",
+      "provider": "bookme",
+      "hours": 5.0,
+      "fare": [ 1400, 2600 ]
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Mingora",
+      "mode": "bus",
+      "operator": "NATCO / local coaches",
+      "provider": "natco",
+      "hours": 5.5,
+      "fare": [ 1200, 2400 ]
+    },
+    {
+      "from": "Mingora",
+      "to": "Swat",
+      "mode": "local",
+      "operator": "Local vans / taxi",
+      "provider": "indrive",
+      "hours": 2.0,
+      "fare": [ 500, 3500 ],
+      "note": "Upper Swat (Kalam, Malam Jabba) is reached by road from Mingora."
+    },
+    {
+      "from": "Peshawar",
+      "to": "Mingora",
+      "mode": "bus",
+      "operator": "Local coaches",
+      "provider": "bookme",
+      "hours": 4.0,
+      "fare": [ 900, 1800 ]
+    },
+    {
+      "from": "Peshawar",
+      "to": "Chitral",
+      "mode": "bus",
+      "operator": "Local coaches / vans",
+      "provider": "bookme",
+      "hours": 10.0,
+      "fare": [ 2000, 3500 ],
+      "note": "Via the Lowari Tunnel."
+    },
+    {
+      "from": "Islamabad",
+      "to": "Taxila",
+      "mode": "local",
+      "operator": "Taxi / local bus",
+      "provider": "careem",
+      "hours": 1.0,
+      "fare": [ 500, 2200 ]
+    },
+    {
+      "from": "Rawalpindi",
+      "to": "Taxila",
+      "mode": "local",
+      "operator": "Taxi / local bus",
+      "provider": "careem",
+      "hours": 0.75,
+      "fare": [ 300, 1600 ]
+    },
+
+    {
+      "from": "Karachi",
+      "to": "Hyderabad",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 2.5,
+      "fare": [ 800, 1400 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Hyderabad",
+      "mode": "train",
+      "operator": "Pakistan Railways",
+      "provider": "pakrail",
+      "hours": 3.0,
+      "fare": [ 250, 1200 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Multan",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 12.0,
+      "fare": [ 4000, 6500 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Multan",
+      "mode": "flight",
+      "operator": "PIA / Airblue",
+      "provider": "pia",
+      "hours": 1.5,
+      "fare": [ 17000, 38000 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Faisalabad",
+      "mode": "flight",
+      "operator": "PIA / Airblue / Fly Jinnah",
+      "provider": "pia",
+      "hours": 1.8,
+      "fare": [ 20000, 42000 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Peshawar",
+      "mode": "flight",
+      "operator": "PIA / Airblue",
+      "provider": "pia",
+      "hours": 2.2,
+      "fare": [ 22000, 50000 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Quetta",
+      "mode": "flight",
+      "operator": "PIA / Fly Jinnah",
+      "provider": "pia",
+      "hours": 1.4,
+      "fare": [ 16000, 36000 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Quetta",
+      "mode": "bus",
+      "operator": "Private coaches",
+      "provider": "bookme",
+      "hours": 13.0,
+      "fare": [ 3000, 5000 ],
+      "note": "Balochistan highways can be affected by security closures. Check current advisories."
+    },
+    {
+      "from": "Karachi",
+      "to": "Gwadar",
+      "mode": "flight",
+      "operator": "PIA",
+      "provider": "pia",
+      "hours": 1.4,
+      "fare": [ 16000, 34000 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Gwadar",
+      "mode": "bus",
+      "operator": "Private coaches",
+      "provider": "bookme",
+      "hours": 10.0,
+      "fare": [ 3000, 5500 ],
+      "note": "Via the Makran Coastal Highway."
+    },
+    {
+      "from": "Karachi",
+      "to": "Sialkot",
+      "mode": "flight",
+      "operator": "Airblue / PIA",
+      "provider": "airblue",
+      "hours": 2.0,
+      "fare": [ 22000, 45000 ]
+    },
+    {
+      "from": "Karachi",
+      "to": "Rahim Yar Khan",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 11.0,
+      "fare": [ 3500, 5500 ]
+    },
+    {
+      "from": "Hyderabad",
+      "to": "Multan",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 10.0,
+      "fare": [ 3200, 5200 ]
+    },
+
+    {
+      "from": "Multan",
+      "to": "Bahawalpur",
+      "mode": "bus",
+      "operator": "Daewoo / local coaches",
+      "provider": "daewoo",
+      "hours": 1.75,
+      "fare": [ 600, 1200 ]
+    },
+    {
+      "from": "Multan",
+      "to": "Faisalabad",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 4.5,
+      "fare": [ 1500, 2400 ]
+    },
+    {
+      "from": "Multan",
+      "to": "Sahiwal",
+      "mode": "bus",
+      "operator": "Daewoo / local coaches",
+      "provider": "daewoo",
+      "hours": 2.5,
+      "fare": [ 800, 1500 ]
+    },
+    {
+      "from": "Multan",
+      "to": "Dera Ghazi Khan",
+      "mode": "bus",
+      "operator": "Local coaches",
+      "provider": "bookme",
+      "hours": 2.0,
+      "fare": [ 500, 1100 ]
+    },
+    {
+      "from": "Multan",
+      "to": "Rahim Yar Khan",
+      "mode": "bus",
+      "operator": "Daewoo / local coaches",
+      "provider": "daewoo",
+      "hours": 4.0,
+      "fare": [ 1200, 2200 ]
+    },
+    {
+      "from": "Faisalabad",
+      "to": "Sahiwal",
+      "mode": "bus",
+      "operator": "Local coaches",
+      "provider": "bookme",
+      "hours": 2.0,
+      "fare": [ 500, 1000 ]
+    },
+    {
+      "from": "Faisalabad",
+      "to": "Peshawar",
+      "mode": "bus",
+      "operator": "Daewoo Express",
+      "provider": "daewoo",
+      "hours": 7.5,
+      "fare": [ 2800, 4500 ]
+    },
+    {
+      "from": "Peshawar",
+      "to": "Quetta",
+      "mode": "bus",
+      "operator": "Private coaches",
+      "provider": "bookme",
+      "hours": 18.0,
+      "fare": [ 4500, 7500 ],
+      "note": "Long route through Dera Ismail Khan / Zhob; check security advisories."
+    },
+    {
+      "from": "Quetta",
+      "to": "Multan",
+      "mode": "flight",
+      "operator": "PIA",
+      "provider": "pia",
+      "hours": 1.5,
+      "fare": [ 20000, 42000 ],
+      "note": "Limited frequency."
+    }
+  ]
+}

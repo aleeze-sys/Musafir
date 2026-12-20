@@ -1,0 +1,415 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
+/* Everything is scoped under .mz so your existing site.css is not affected */
+.mz {
+    --mz-primary: #00456D;
+    --mz-primary-2: #0B5D8F;
+    --mz-green: #1D6A51;
+    --mz-green-soft: #A7F2D2;
+    --mz-surface: #F8F9FE;
+    --mz-card: #FFFFFF;
+    --mz-low: #F2F3F8;
+    --mz-mid: #ECEEF2;
+    --mz-ink: #191C1F;
+    --mz-muted: #41474F;
+    --mz-line: #C1C7D0;
+    --mz-sky: #E8F2FF;
+    --mz-sky-2: #CDE5FF;
+    --mz-error: #BA1A1A;
+    --mz-error-bg: #FFDAD6;
+    font-family: "Instrument Sans", "DM Sans", sans-serif;
+    color: var(--mz-ink);
+    background: var(--mz-surface);
+}
+
+    .mz h1, .mz h2, .mz h3, .mz h4 {
+        font-family: "Red Hat Text", "Instrument Sans", sans-serif;
+        color: var(--mz-ink);
+        letter-spacing: -.01em;
+    }
+
+    .mz .mz-mono {
+        font-family: "Red Hat Mono", monospace;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mz a:hover {
+        color: var(--mz-primary-2);
+    }
+
+    .mz .text-mz-muted {
+        color: var(--mz-muted);
+    }
+
+    .mz .text-mz-primary {
+        color: var(--mz-primary);
+    }
+
+    /* buttons / inputs */
+    .mz .btn-mz {
+        background: var(--mz-primary);
+        color: #fff;
+        border: 0;
+        border-radius: 50rem;
+        padding: .6rem 1.4rem;
+        font-weight: 600;
+    }
+
+        .mz .btn-mz:hover, .mz .btn-mz:focus {
+            background: var(--mz-primary-2);
+            color: #fff;
+        }
+
+    .mz .btn-mz-soft {
+        background: var(--mz-sky);
+        color: var(--mz-primary);
+        border: 0;
+        border-radius: 50rem;
+        padding: .5rem 1.1rem;
+        font-weight: 600;
+    }
+
+        .mz .btn-mz-soft:hover {
+            background: var(--mz-sky-2);
+            color: var(--mz-primary);
+        }
+
+        .mz .btn-mz-soft:disabled {
+            opacity: .5;
+        }
+
+    .mz .form-control, .mz .form-select {
+        border-radius: 50rem;
+        border-color: var(--mz-line);
+        background-color: #fff;
+    }
+
+        .mz .form-control:focus, .mz .form-select:focus {
+            border-color: var(--mz-primary);
+            box-shadow: 0 0 0 .2rem rgba(0,69,109,.15);
+        }
+
+    .mz .mz-label {
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--mz-muted);
+        margin-bottom: .25rem;
+        display: block;
+    }
+
+/* hero */
+.mz-hero {
+    position: relative;
+    padding: 4.5rem 0 4rem;
+    color: #fff;
+    background-image: linear-gradient(100deg, rgba(0,40,66,.88), rgba(0,40,66,.45)), var(--mz-hero);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+    .mz-hero h1 {
+        color: #fff;
+        font-weight: 700;
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+    }
+
+    .mz-hero .lead {
+        color: rgba(255,255,255,.88);
+    }
+
+    .mz-hero .mz-check {
+        display: flex;
+        gap: .6rem;
+        align-items: center;
+        margin-bottom: .5rem;
+        font-weight: 500;
+    }
+
+        .mz-hero .mz-check i {
+            color: var(--mz-green-soft);
+        }
+
+.mz-welcome {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    border-radius: 50rem;
+    padding: .3rem .9rem;
+    font-size: .9rem;
+    margin-bottom: 1rem;
+}
+
+.mz-planner {
+    background: #fff;
+    color: var(--mz-ink);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+
+.mz-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.mz-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: var(--mz-sky);
+    border: 1px solid var(--mz-line);
+    border-radius: 50rem;
+    padding: .2rem .4rem .2rem .8rem;
+}
+
+    .mz-chip i {
+        color: var(--mz-green);
+    }
+
+    .mz-chip .mz-chip-label {
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--mz-muted);
+    }
+
+    .mz-chip select {
+        border: 0;
+        background-color: transparent;
+        color: var(--mz-primary);
+        font-weight: 600;
+        font-size: .85rem;
+        padding-left: .2rem;
+        box-shadow: none;
+    }
+
+    .mz-chip .btn-close {
+        font-size: .6rem;
+    }
+
+.mz-corridor {
+    border: 1px solid var(--mz-line);
+    background: #fff;
+    border-radius: 50rem;
+    font-size: .8rem;
+    padding: .2rem .75rem;
+    color: var(--mz-primary);
+}
+
+    .mz-corridor:hover {
+        background: var(--mz-sky);
+    }
+
+/* sections / cards */
+.mz-section {
+    padding: 3.5rem 0;
+}
+
+.mz-section-alt {
+    background: linear-gradient(180deg, var(--mz-surface), var(--mz-sky));
+}
+
+.mz-card {
+    background: var(--mz-card);
+    border: 1px solid rgba(193,199,208,.6);
+    border-radius: 1.1rem;
+    box-shadow: 0 2px 10px rgba(0,69,109,.06);
+    overflow: hidden;
+    height: 100%;
+}
+
+.mz-card-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.mz-rating {
+    color: #b26a00;
+    font-weight: 600;
+}
+
+.mz-fare {
+    font-family: "Red Hat Mono", monospace;
+    color: var(--mz-primary);
+    font-weight: 600;
+}
+
+.mz-tag {
+    display: inline-block;
+    background: var(--mz-green-soft);
+    color: #00513a;
+    border-radius: 50rem;
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .15rem .6rem;
+}
+
+.mz-stat {
+    background: var(--mz-sky);
+    border-radius: 1rem;
+    padding: 1.1rem;
+    height: 100%;
+}
+
+    .mz-stat strong {
+        display: block;
+        font-family: "Red Hat Text", sans-serif;
+        font-size: 1.7rem;
+        color: var(--mz-primary);
+    }
+
+.mz-collage img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.mz-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mz-stars {
+    color: #e0a100;
+    letter-spacing: 2px;
+}
+
+.mz-pill {
+    border: 1px solid var(--mz-line);
+    background: #fff;
+    color: var(--mz-muted);
+    border-radius: 50rem;
+    padding: .35rem 1rem;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+    .mz-pill.active, .mz-pill:hover {
+        background: var(--mz-primary);
+        border-color: var(--mz-primary);
+        color: #fff;
+    }
+
+.mz-page-head {
+    padding: 2.5rem 0 1.5rem;
+}
+
+/* compare */
+.mz-opt {
+    background: var(--mz-low);
+    border: 1px solid rgba(193,199,208,.6);
+    border-radius: .9rem;
+    padding: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+    .mz-opt .mz-opt-mode {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+    }
+
+    .mz-opt.is-na {
+        opacity: .65;
+    }
+
+.mz-summary {
+    background: #fff;
+    border: 1px solid rgba(193,199,208,.6);
+    border-radius: 1rem;
+    padding: 1rem;
+    height: 100%;
+}
+
+    .mz-summary .mz-big {
+        font-family: "Red Hat Mono", monospace;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--mz-primary);
+    }
+
+/* auth */
+.mz-auth-bg {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-image: linear-gradient(100deg, rgba(0,40,66,.85), rgba(0,40,66,.5)), var(--mz-hero);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mz-auth-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+
+.mz-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .4rem;
+    background: var(--mz-mid);
+    padding: .35rem;
+    border-radius: 50rem;
+}
+
+    .mz-tabs a {
+        text-align: center;
+        border-radius: 50rem;
+        padding: .55rem;
+        font-weight: 600;
+        color: var(--mz-muted);
+    }
+
+        .mz-tabs a.active {
+            background: var(--mz-ink);
+            color: #fff;
+        }
+
+/* neutralise site.css globals (.btn padding/radius, .form-select min-height, h1-h3 em) inside .mz */
+.mz .btn {
+    transform: none;
+}
+
+.mz .btn-sm {
+    padding: .35rem .9rem;
+    font-size: .85rem;
+}
+
+.mz .form-control, .mz .form-select {
+    min-height: 44px;
+    font-size: .95rem;
+}
+
+.mz .mz-chip select {
+    min-height: 0;
+    padding-top: .15rem;
+    padding-bottom: .15rem;
+    border: 0;
+    width: auto;
+}
+
+.mz .btn-close {
+    padding: .5rem;
+}
+
+.mz .btn-light {
+    border-radius: 50rem;
+}

@@ -1,187 +1,81 @@
-﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-
-@{
-    Layout = null;
+﻿@{
     ViewData["Title"] = "Plan a trip";
 }
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Plan a trip | Musafir</title>
-
-    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
-</head>
-
-<body class="app-page">
-
-    <nav class="navbar navbar-expand-lg site-nav">
-
-        <div class="container">
-
-            <a class="navbar-brand brand"
-               asp-area=""
-               asp-controller="Home"
-               asp-action="Index">
-
-                <span class="brand-mark">M</span>
-                musafir<span class="brand-period">.</span>
-
-            </a>
-
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#mainNav"
-                    aria-label="Toggle navigation">
-
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-            <div class="collapse navbar-collapse" id="mainNav">
-
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Dashboard"
-                           asp-action="Index">
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link active"
-                           asp-controller="Trips"
-                           asp-action="Plan">
-                            Plan a trip
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Trips"
-                           asp-action="Compare">
-                            Compare fares
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Explore"
-                           asp-action="Directory">
-                            Explore
-                        </a>
-                    </li>
-
-                </ul>
-
-                <div class="nav-actions ms-lg-4">
-
-                    <form asp-area="Identity"
-                          asp-page="/Account/Logout"
-                          asp-route-returnUrl="@Url.Action("Index", "Home")"
-                          method="post">
-
-                        <button type="submit" class="btn btn-login">
-                            Log out ↗
-                        </button>
-
-                    </form>
-
-                </div>
-
+<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/musafir-routes.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<div class="mz">
+    <div class="container mz-page-head">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="mz-kicker">YOUR JOURNEY, YOUR WAY</span>
+                <h1 class="h2 mt-2">Find the best way to <em>get there.</em></h1>
+                <p class="text-mz-muted mb-0">Pick where you start and where you are going. We only show bus, train and flight options that actually exist in Pakistan, and mix them when that is the smart way (for example, bus to Islamabad, then fly to Skardu).</p>
             </div>
-
+            <a class="btn btn-mz-soft" asp-controller="Dashboard" asp-action="Index">&larr; Dashboard</a>
         </div>
+    </div>
 
-    </nav>
+    @if (!string.IsNullOrWhiteSpace(ViewBag.LastTripTitle as string))
+    {
+        <div class="container mb-3">
+            <div class="alert alert-light border rounded-4 mb-0">
+                Your last saved itinerary: <strong>@ViewBag.LastTripTitle</strong>
+                <a class="ms-2" asp-controller="Trips" asp-action="Compare">See its routes</a>
+            </div>
+        </div>
+    }
 
+    <div class="container pb-5" id="trip-planner"
+         data-cities-url="@Url.Action("Cities", "Trips")"
+         data-find-url="@Url.Action("FindRoutes", "Trips")"
+         data-save-url="@Url.Action("Save", "Trips")">
+        @Html.AntiForgeryToken()
+        <section class="mz-card p-4 mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="mz-label" for="trip-origin">From</label>
+                    <select id="trip-origin" class="form-select" required><option value="">Loading cities...</option></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="mz-label" for="trip-destination">To</label>
+                    <select id="trip-destination" class="form-select" required><option value="">Select destination</option></select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="mz-label" for="trip-date">Date (optional)</label>
+                    <input type="date" id="trip-date" class="form-control" />
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="mz-label" for="trip-travellers">Travellers</label>
+                    <input type="number" id="trip-travellers" class="form-control" min="1" max="12" value="1" />
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+                <button type="button" class="btn btn-mz-soft btn-sm" id="add-trip-stop">+ Add a stop</button>
+                <div id="trip-stops" class="d-flex flex-column gap-2 flex-grow-1"></div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+                <p id="planner-message" class="small text-mz-muted mb-0" role="status">Loading available cities...</p>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-mz-soft d-none" id="save-trip">Save this trip</button>
+                    <button type="button" class="btn btn-mz" id="find-routes" disabled>Find best routes</button>
+                </div>
+            </div>
+        </section>
 
-    <main class="app-main">
-
-        <div class="container py-5">
-
-            <div class="dashboard-welcome reveal">
-
+        <div id="trip-results" class="d-none">
+            <div class="rt-layout">
                 <div>
-
-                    <span class="section-kicker">
-                        01 / MULTI-STOP PLANNER
-                    </span>
-
-                    <h1>
-                        Plan a <em>new trip.</em>
-                    </h1>
-
-                    <p>
-                        Configure your starting city, intermediate stops,
-                        and destination legs.
-                    </p>
-
+                    <div id="trip-routes"></div>
+                    <div id="trip-stays" class="rt-stays" data-stays-url="@Url.Action("Hotels", "Explore")"></div>
                 </div>
-
-                <a class="btn btn-login"
-                   asp-controller="Dashboard"
-                   asp-action="Index">
-
-                    ← Back to Dashboard
-
-                </a>
-
+                <div class="rt-map-wrap"><div id="rt-map"></div></div>
             </div>
-
-
-            <div class="planner-card reveal">
-
-                <span class="section-kicker">MODULE READY</span>
-
-                <h3>Trip Planner Interface</h3>
-
-                <p class="text-muted mb-0">
-                    Multi-stop itinerary builder and leg-wise breakdown
-                    will be implemented in the next phase.
-                </p>
-
-            </div>
-
         </div>
-
-    </main>
-
-
-    <footer class="site-footer">
-
-        <div class="container footer-inner">
-
-            <a class="brand footer-brand"
-               asp-controller="Home"
-               asp-action="Index">
-
-                <span class="brand-mark">M</span>
-                musafir<span class="brand-period">.</span>
-
-            </a>
-
-            <p>Plan thoughtfully. Travel freely.</p>
-
-            <small>
-                © 2026 Musafir. A travel planning concept for Pakistan.
-            </small>
-
-        </div>
-
-    </footer>
-
-
-    <script src="/lib/jquery/dist/jquery.min.js"></script>
-    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/site.js" asp-append-version="true"></script>
-
-</body>
-</html>
+    </div>
+</div>
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="~/js/musafir-routes.js" asp-append-version="true"></script>
+    <script src="~/js/musafir-planner.js" asp-append-version="true"></script>
+}

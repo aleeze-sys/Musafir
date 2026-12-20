@@ -12,59 +12,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Log in | Musafir</title>
     <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/musafir-pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/musafir-theme.css" asp-append-version="true" />
 </head>
-<body class="auth-page">
-    <nav class="navbar site-nav">
-        <div class="container">
-            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
-                <span class="brand-mark">M</span> musafir<span class="brand-period">.</span>
+<body class="mz">
+    <div class="mz-auth-bg" style="--mz-hero: url('https://lh3.googleusercontent.com/aida/ALJJyrDvaE0DEWd6qzZ-pCdlWzjSNovJkAPaGly_ikf54sPzWx7eHepCAWP5mDeiwy44focDpjzMwBma4tzG9hrl9QL1bAbdEaBrVmSg3dn_m7Ux740y54cIVlji3N-61oLkIr73coKysXgrI9E07zLZ5oaTxhX-AAbyy8KU1h89faCa6VRnbf2LZj2YHeNTLwRuiQjSLYYSxEpR2BD1qv_lr29RvHzbxNruQpNGjFSyrVFiALLt282TwJk0Z4V2WrHmgtNCEQ')">
+        <div class="mz-auth-card">
+            <a class="d-flex align-items-center gap-2 mb-3 text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary text-white fw-bold" style="width:40px;height:40px;background:var(--mz-primary)!important">M</span>
+                <span><strong class="text-mz-primary" style="font-family:'Red Hat Text',sans-serif;font-size:1.25rem">Musafir</strong><br /><small class="text-mz-muted">Pakistan Travel Planner</small></span>
             </a>
-            <a class="back-home" asp-area="" asp-controller="Home" asp-action="Index">← Back to home</a>
-        </div>
-    </nav>
-
-    <div class="auth-main">
-        <div class="auth-image login-image">
-            <div class="auth-image-overlay"></div>
-            <div class="auth-image-copy">
-                <div class="eyebrow text-white">
-                    <span class="eyebrow-line"></span> THE JOURNEY STARTS HERE
+            <h1 class="h4 text-center my-3">Log In to Continue Your Travel Story.</h1>
+            <div class="mz-tabs mb-4">
+                <a class="" asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create Your Account</a>
+                <a class="active" asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Log In to Your Account</a>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger rounded-4" role="alert">@Model.ErrorMessage</div>
+            }
+            @if (TempData["StatusMessage"] is string statusMessage)
+            {
+                <div class="alert alert-success rounded-4" role="status">@statusMessage</div>
+            }
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="mz-label">Email address</label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
                 </div>
-                <h1>Every trip has a <em>beginning.</em></h1>
-                <p>Pick up where you left off and keep your travel plans together.</p>
-                <span class="image-credit-line">MUSAFIR · EXPLORE PAKISTAN</span>
-            </div>
-        </div>
-
-        <div class="auth-form-side">
-            <div class="auth-form-wrap">
-                <span class="section-kicker">WELCOME BACK</span>
-                <h2>Good to see you <em>again.</em></h2>
-                <p class="auth-subtitle">Log in to access your Musafir account.</p>
-
-                <form id="account" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
-
-                    <div class="mb-3">
-                        <label asp-for="Input.Email" class="form-label">Email address</label>
-                        <input asp-for="Input.Email" class="form-control auth-input" autocomplete="username" aria-required="true" />
-                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-4">
-                        <label asp-for="Input.Password" class="form-label">Password</label>
-                        <input asp-for="Input.Password" class="form-control auth-input" autocomplete="current-password" aria-required="true" />
-                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
-                    </div>
-
-                    <button id="login-submit" type="submit" class="btn btn-dark-green w-100">Log in ↗</button>
-                </form>
-
-                <p class="auth-switch">
-                    New to Musafir? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a>
-                </p>
-            </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="mz-label">Password</label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="Input.RememberMe" class="form-check-input" />
+                    <label asp-for="Input.RememberMe" class="form-check-label">Remember me</label>
+                </div>
+                <button id="login-submit" type="submit" class="btn btn-mz w-100">Log In <i class="bi bi-box-arrow-in-right ms-1"></i></button>
+            </form>
+            <p class="text-center small mt-4 mb-0"><a asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to home</a></p>
         </div>
     </div>
 

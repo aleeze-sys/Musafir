@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Stays & Local Places";
+}
+<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<div class="mz">
+    <div class="container mz-page-head">
+        <span class="mz-label">OPEN MAP DATA · PAKISTAN</span>
+        <h1 class="h2 mt-2">Find stays and local facilities.</h1>
+        <p class="text-mz-muted">Search community-mapped hotels, guest houses, restaurants, cafes and transport facilities. Listings depend on OpenStreetMap coverage and are not endorsements or booking availability.</p>
+    </div>
+    <div class="container pb-5" id="city-places" data-cities-url="@Url.Action("Cities", "Trips")" data-places-url="@Url.Action("Nearby", "Explore")">
+        <div class="mz-card p-4">
+            <label class="mz-label" for="places-city">Select a Pakistani city</label>
+            <select id="places-city" class="form-select mt-2"><option value="">Loading cities...</option></select>
+            <p id="places-status" class="small text-mz-muted mt-2" role="status">Choose a city to search mapped places.</p>
+        </div>
+        <div class="row g-3 mt-2" id="places-results"></div>
+        <div class="row g-3 mt-2" id="nearby-results"></div>
+        <div class="mz-card p-4 mt-4"><h2 class="h5">Intercity booking and journey references</h2><p class="small text-mz-muted">These links take you to providers to verify schedules and book directly. Musafir does not receive live inventory or commissions.</p><div class="d-flex flex-wrap gap-3"><a href="https://www.rome2rio.com/" target="_blank" rel="noopener">Rome2Rio · compare journey modes ↗</a><a href="https://www.daewoo.com.pk/" target="_blank" rel="noopener">Daewoo Express ↗</a><a href="https://www.faisalmovers.com/" target="_blank" rel="noopener">Faisal Movers ↗</a><a href="https://natco.gov.pk/" target="_blank" rel="noopener">NATCO ↗</a><a href="https://www.piac.com.pk/" target="_blank" rel="noopener">PIA ↗</a><a href="https://www.airblue.com/" target="_blank" rel="noopener">Airblue ↗</a></div></div>
+        <p class="small text-mz-muted mt-4">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Verify opening hours, contact details, rates and availability directly before travelling. Musafir does not make bookings.</p>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/musafir-directory.js" asp-append-version="true"></script>
+}

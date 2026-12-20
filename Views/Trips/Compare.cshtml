@@ -1,189 +1,38 @@
-﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-
-@{
-    Layout = null;
-    ViewData["Title"] = "Compare fares";
+﻿@{
+    ViewData["Title"] = "Saved trips";
 }
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Compare fares | Musafir</title>
-
-    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
-</head>
-
-<body class="app-page">
-
-    <nav class="navbar navbar-expand-lg site-nav">
-
-        <div class="container">
-
-            <a class="navbar-brand brand"
-               asp-area=""
-               asp-controller="Home"
-               asp-action="Index">
-
-                <span class="brand-mark">M</span>
-                musafir<span class="brand-period">.</span>
-
-            </a>
-
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#mainNav"
-                    aria-label="Toggle navigation">
-
-                <span class="navbar-toggler-icon"></span>
-
-            </button>
-
-
-            <div class="collapse navbar-collapse" id="mainNav">
-
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Dashboard"
-                           asp-action="Index">
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Trips"
-                           asp-action="Plan">
-                            Plan a trip
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link active"
-                           asp-controller="Trips"
-                           asp-action="Compare">
-                            Compare fares
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link"
-                           asp-controller="Explore"
-                           asp-action="Directory">
-                            Explore
-                        </a>
-                    </li>
-
-                </ul>
-
-
-                <div class="nav-actions ms-lg-4">
-
-                    <form asp-area="Identity"
-                          asp-page="/Account/Logout"
-                          asp-route-returnUrl="@Url.Action("Index", "Home")"
-                          method="post">
-
-                        <button type="submit" class="btn btn-login">
-                            Log out ↗
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-
-    <main class="app-main">
-
-        <div class="container py-5">
-
-            <div class="dashboard-welcome reveal">
-
+<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/musafir-routes.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<div class="mz">
+    <div class="container mz-page-head">
+        <span class="mz-label">YOUR SAVED ITINERARIES</span>
+        <h1 class="h2 mt-2">Your trips, <em>best routes first.</em></h1>
+        <p class="text-mz-muted">Open a saved trip to see the best, cheapest and fastest ways to make it, with where to book each one.</p>
+        <a class="btn btn-mz" asp-controller="Trips" asp-action="Plan">+ Plan a new trip</a>
+    </div>
+    <div class="container pb-5" id="saved-trip-comparison"
+         data-mine-url="@Url.Action("Mine", "Trips")"
+         data-cities-url="@Url.Action("Cities", "Trips")"
+         data-fares-url="@Url.Action("CompareFares", "Trips")"
+         data-last-trip-id="@(ViewBag.LastSavedTripId ?? 0)">
+        @Html.AntiForgeryToken()
+        <div id="saved-trip-list" class="row g-3"><div class="col-12"><p class="text-mz-muted">Loading your saved trips...</p></div></div>
+        <p id="comparison-status" class="small text-mz-muted mt-3" role="status"></p>
+        <section id="comparison-output" class="d-none mt-4">
+            <div class="mb-3"><span class="mz-label">ROUTES</span><h2 id="comparison-title" class="h4 mb-0">Selected trip</h2></div>
+            <div class="rt-layout">
                 <div>
-
-                    <span class="section-kicker">
-                        02 / TRANSPORT COMPARISON
-                    </span>
-
-                    <h1>
-                        Compare <em>fares &amp; modes.</em>
-                    </h1>
-
-                    <p>
-                        Evaluate estimated bus, flight, and private car
-                        expenses side by side.
-                    </p>
-
+                    <div id="comparison-routes"></div>
+                    <div id="comparison-stays" class="rt-stays" data-stays-url="@Url.Action("Hotels", "Explore")"></div>
                 </div>
-
-
-                <a class="btn btn-login"
-                   asp-controller="Dashboard"
-                   asp-action="Index">
-
-                    ← Back to Dashboard
-
-                </a>
-
+                <div class="rt-map-wrap"><div id="rt-map"></div></div>
             </div>
-
-
-            <div class="planner-card reveal">
-
-                <span class="section-kicker">MODULE READY</span>
-
-                <h3>Multi-Modal Fare Comparison</h3>
-
-                <p class="text-muted mb-0">
-                    Dynamic fare calculation and duration estimates
-                    across travel modes will be implemented in the next phase.
-                </p>
-
-            </div>
-
-        </div>
-
-    </main>
-
-
-    <footer class="site-footer">
-
-        <div class="container footer-inner">
-
-            <a class="brand footer-brand"
-               asp-controller="Home"
-               asp-action="Index">
-
-                <span class="brand-mark">M</span>
-                musafir<span class="brand-period">.</span>
-
-            </a>
-
-            <p>Plan thoughtfully. Travel freely.</p>
-
-            <small>
-                © 2026 Musafir. A travel planning concept for Pakistan.
-            </small>
-
-        </div>
-
-    </footer>
-
-
-    <script src="/lib/jquery/dist/jquery.min.js"></script>
-    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/site.js" asp-append-version="true"></script>
-
-</body>
-</html>
+        </section>
+    </div>
+</div>
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="~/js/musafir-routes.js" asp-append-version="true"></script>
+    <script src="~/js/musafir-compare.js" asp-append-version="true"></script>
+}

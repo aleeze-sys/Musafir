@@ -3,80 +3,55 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
     Layout = null;
-    ViewData["Title"] = "Create account";
+    ViewData["Title"] = "Create Account";
 }
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create account | Musafir</title>
+    <title>Create Account | Musafir</title>
     <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/musafir-pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/musafir-theme.css" asp-append-version="true" />
 </head>
-<body class="auth-page">
-    <nav class="navbar site-nav">
-        <div class="container">
-            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
-                <span class="brand-mark">M</span> musafir<span class="brand-period">.</span>
+<body class="mz">
+    <div class="mz-auth-bg" style="--mz-hero: url('https://lh3.googleusercontent.com/aida/ALJJyrDvaE0DEWd6qzZ-pCdlWzjSNovJkAPaGly_ikf54sPzWx7eHepCAWP5mDeiwy44focDpjzMwBma4tzG9hrl9QL1bAbdEaBrVmSg3dn_m7Ux740y54cIVlji3N-61oLkIr73coKysXgrI9E07zLZ5oaTxhX-AAbyy8KU1h89faCa6VRnbf2LZj2YHeNTLwRuiQjSLYYSxEpR2BD1qv_lr29RvHzbxNruQpNGjFSyrVFiALLt282TwJk0Z4V2WrHmgtNCEQ')">
+        <div class="mz-auth-card">
+            <a class="d-flex align-items-center gap-2 mb-3 text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-primary text-white fw-bold" style="width:40px;height:40px;background:var(--mz-primary)!important">M</span>
+                <span><strong class="text-mz-primary" style="font-family:'Red Hat Text',sans-serif;font-size:1.25rem">Musafir</strong><br /><small class="text-mz-muted">Pakistan Travel Planner</small></span>
             </a>
-            <a class="back-home" asp-area="" asp-controller="Home" asp-action="Index">← Back to home</a>
-        </div>
-    </nav>
-
-    <div class="auth-main">
-        <div class="auth-image signup-image">
-            <div class="auth-image-overlay"></div>
-            <div class="auth-image-copy">
-                <div class="eyebrow text-white">
-                    <span class="eyebrow-line"></span> MAKE ROOM FOR ADVENTURE
+            <h1 class="h4 text-center my-3">Start Your Travel Story.</h1>
+            <div class="mz-tabs mb-4">
+                <a class="active" asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create Your Account</a>
+                <a class="" asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Log In to Your Account</a>
+            </div>
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                <div class="mb-3">
+                    <label asp-for="Input.FullName" class="mz-label">Your name</label>
+                    <input asp-for="Input.FullName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="Input.FullName" class="text-danger small"></span>
                 </div>
-                <h1>New places. <em>New stories.</em></h1>
-                <p>Create your account and bring your next journey into focus.</p>
-                <span class="image-credit-line">MUSAFIR · EXPLORE PAKISTAN</span>
-            </div>
-        </div>
-
-        <div class="auth-form-side">
-            <div class="auth-form-wrap">
-                <span class="section-kicker">YOUR NEXT CHAPTER</span>
-                <h2>Let's get you <em>started.</em></h2>
-                <p class="auth-subtitle">Create an account to keep your travel plans in one place.</p>
-
-                <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
-
-                    <div class="mb-3">
-                        <label asp-for="Input.FullName" class="form-label">Full name</label>
-                        <input asp-for="Input.FullName" class="form-control auth-input" aria-required="true" />
-                        <span asp-validation-for="Input.FullName" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Input.Email" class="form-label">Email address</label>
-                        <input asp-for="Input.Email" class="form-control auth-input" autocomplete="username" aria-required="true" />
-                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Input.Password" class="form-label">Password</label>
-                        <input asp-for="Input.Password" class="form-control auth-input" autocomplete="new-password" aria-required="true" />
-                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-4">
-                        <label asp-for="Input.ConfirmPassword" class="form-label">Confirm password</label>
-                        <input asp-for="Input.ConfirmPassword" class="form-control auth-input" autocomplete="new-password" aria-required="true" />
-                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
-                    </div>
-
-                    <button id="registerSubmit" type="submit" class="btn btn-dark-green w-100">Create account ↗</button>
-                </form>
-
-                <p class="auth-switch">
-                    Already have an account? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a>
-                </p>
-            </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="mz-label">Email address</label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="mz-label">Password</label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.ConfirmPassword" class="mz-label">Confirm password</label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                </div>
+                <button id="registerSubmit" type="submit" class="btn btn-mz w-100">Start Exploring <i class="bi bi-arrow-right ms-1"></i></button>
+            </form>
+            <p class="text-center small mt-4 mb-0"><a asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to home</a></p>
         </div>
     </div>
 

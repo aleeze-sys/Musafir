@@ -1,0 +1,36 @@
+﻿@model System.Collections.Generic.IReadOnlyList<musafir.Models.Trip>
+<section class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <span class="mz-label">YOUR JOURNEYS</span>
+            <h2 class="h4 mb-0">Recently saved trips</h2>
+        </div>
+        <a class="btn btn-mz-soft btn-sm" asp-controller="Trips" asp-action="Compare">Compare fares</a>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <div class="mz-card p-4">
+            <p class="text-mz-muted mb-2">You have not saved a trip yet.</p>
+            <a class="btn btn-mz" asp-controller="Trips" asp-action="Plan">Plan your first trip</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var trip in Model)
+            {
+                var stops = string.Join(" → ", trip.Stops.OrderBy(s => s.StopOrder).Select(s => s.CityName));
+                var route = string.IsNullOrWhiteSpace(stops)
+                ? $"{trip.OriginName} → {trip.DestinationName}"
+                : $"{trip.OriginName} → {stops} → {trip.DestinationName}";
+                <div class="col-md-4">
+                    <article class="mz-card p-3 h-100">
+                        <span class="mz-tag">Trip #@trip.Id</span>
+                        <h3 class="h6 mt-3">@route</h3>
+                        <p class="small text-mz-muted mb-0">@trip.Travellers traveller(s)</p>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

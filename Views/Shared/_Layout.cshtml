@@ -16,6 +16,7 @@
           rel="stylesheet" />
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/musafir-theme.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -43,6 +44,7 @@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <ul class="navbar-nav ms-auto align-items-center gap-3">
+                        <li class="nav-item">@await Component.InvokeAsync("UserGreeting")</li>
 
                         <li class="nav-item">
                             <a class="nav-link"
@@ -67,7 +69,7 @@
                                asp-area=""
                                asp-controller="Trips"
                                asp-action="Compare">
-                                Compare fares
+                                Saved trips
                             </a>
                         </li>
 
@@ -155,23 +157,18 @@
             <p>Plan thoughtfully. Travel freely.</p>
 
             <div class="footer-links">
-
-                <a asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
-                    Home
-                </a>
-
-                <a asp-area="Identity"
-                   asp-page="/Account/Login">
-                    Log in
-                </a>
-
-                <a asp-area="Identity"
-                   asp-page="/Account/Register">
-                    Sign up
-                </a>
-
+                <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-area="" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    <a asp-area="" asp-controller="Trips" asp-action="Plan">Plan a trip</a>
+                    <a asp-area="" asp-controller="Trips" asp-action="Compare">Compare fares</a>
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-page="/Account/Login">Log in</a>
+                    <a asp-area="Identity" asp-page="/Account/Register">Create account</a>
+                }
             </div>
 
             <small>
@@ -184,7 +181,8 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/app.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/musafir-images.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

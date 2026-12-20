@@ -1,0 +1,27 @@
+﻿<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<div class="mz">
+    <section id="how-it-works" class="mz-hero" style="--mz-hero: url('@Url.Content("~/images/hero.jpg")')">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <h1>Travel Smarter Across Pakistan</h1>
+                    <p class="lead mt-3">Plan intercity journeys from Karachi to Skardu. We only show the bus, train and flight options that really run in Pakistan, pick the best one, and link you to where to book.</p>
+                    <div class="mt-4">
+                        <div class="mz-check"><i class="bi bi-check-circle-fill"></i>Direct or Multi-Stop Intercity Routes</div>
+                        <div class="mz-check"><i class="bi bi-check-circle-fill"></i>Bus, Train, Flight &amp; Mixed Routes in PKR</div>
+                        <div class="mz-check"><i class="bi bi-check-circle-fill"></i>Best, Cheapest &amp; Fastest Route, With Where to Book</div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    @{
+                        ViewData["MzDefaultStops"] = "Islamabad";
+                    }
+                    <partial name="~/Views/Home/_MzPlanner.cshtml" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <partial name="~/Views/Home/_MzDestinations.cshtml" />
+    <partial name="~/Views/Home/_MzTrust.cshtml" />
+    <partial name="~/Views/Home/_MzReviews.cshtml" />
+</div>
