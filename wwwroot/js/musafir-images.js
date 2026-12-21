@@ -1,31 +1,49 @@
-﻿// Fills <img data-place="Skardu"> with a real photo from Wikipedia (via /Explore/PlaceImage, cached server-side).
+// Hydrates destination and landmark images from the cached Wikipedia REST endpoint.
 (function (w) {
     'use strict';
-    var KEY = 'mz-img:';
-    function apply(img, url, source) {
-        img.onload = function () { img.style.opacity = 1; };
-        img.onerror = function () { img.removeAttribute('src'); };
-        img.src = url;
-        if (source) { img.dataset.source = source; img.title = 'Photo: Wikipedia / Wikimedia Commons'; }
+    var KEY = 'musafir-image:v3:';
+    var FALLBACK = '/images/place-fallback.svg';
+
+    function escapeKey(value) { return String(value || '').trim().toLocaleLowerCase(); }
+    function fallback(img) {
+        img.onerror = null;
+        img.src = FALLBACK;
+        img.dataset.imageState = 'fallback';
     }
-    function hydrate(root) {
-        (root || document).querySelectorAll('img[data-place]').forEach(function (img) {
-            if (img.dataset.loaded) return; img.dataset.loaded = '1';
-            img.style.background = 'linear-gradient(135deg,#e3e5ff,#f0f1ff)';
-            img.style.opacity = 0; img.style.transition = 'opacity .4s';
-            var name = img.dataset.place, cached = null;
-            try { cached = JSON.parse(sessionStorage.getItem(KEY + name) || 'null'); } catch (e) { }
-            if (cached) { apply(img, cached.url, cached.source); return; }
-            fetch('/Explore/PlaceImage?name=' + encodeURIComponent(name), { credentials: 'same-origin' })
-                .then(function (r) { return r.ok ? r.json() : null; })
-                .then(function (d) {
-                    if (!d || !d.url) { img.style.opacity = 1; return; }
-                    try { sessionStorage.setItem(KEY + name, JSON.stringify(d)); } catch (e) { }
-                    apply(img, d.url, d.source);
-                })
-                .catch(function () { img.style.opacity = 1; });
+    function apply(img, result) {
+        if (!result || !result.url || result.fallback) { fallback(img); return; }
+        img.onerror = function () { fallback(img); };
+        img.onload = function () { img.dataset.imageState = 'loaded'; };
+        img.src = result.url;
+        if (result.source) {
+            img.dataset.source = result.source;
+            img.title = 'Photo source: Wikipedia / Wikimedia Commons';
+        }
+    }
+    function hydrate(scope) {
+        (scope || document).querySelectorAll('img[data-place]').forEach(function (img) {
+            if (img.dataset.imageState === 'loading' || img.dataset.imageState === 'loaded' || img.dataset.imageState === 'fallback') return;
+            var name = (img.dataset.place || '').trim();
+            if (!name) { fallback(img); return; }
+            img.dataset.imageState = 'loading';
+            img.onerror = function () { fallback(img); };
+            var cacheKey = KEY + escapeKey(name);
+            var cached = null;
+            try { cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null'); } catch (_) { cached = null; }
+            if (cached) { apply(img, cached); return; }
+            fetch('/Explore/PlaceImage?name=' + encodeURIComponent(name), {
+                credentials: 'same-origin',
+                headers: { Accept: 'application/json' }
+            }).then(function (response) {
+                if (!response.ok) throw new Error('Wikipedia image lookup failed');
+                return response.json();
+            }).then(function (result) {
+                try { sessionStorage.setItem(cacheKey, JSON.stringify(result)); } catch (_) { /* Optional browser cache. */ }
+                apply(img, result);
+            }).catch(function () { fallback(img); });
         });
     }
     w.MusafirImages = { hydrate: hydrate };
-    document.addEventListener('DOMContentLoaded', function () { hydrate(document); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { hydrate(document); });
+    else hydrate(document);
 })(window);

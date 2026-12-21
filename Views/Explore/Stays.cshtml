@@ -1,25 +1,26 @@
-﻿@{
-    ViewData["Title"] = "Stays & Local Places";
+@{
+    ViewData["Title"] = "Hotels and stays";
 }
-<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <div class="mz">
-    <div class="container mz-page-head">
-        <span class="mz-label">OPEN MAP DATA · PAKISTAN</span>
-        <h1 class="h2 mt-2">Find stays and local facilities.</h1>
-        <p class="text-mz-muted">Search community-mapped hotels, guest houses, restaurants, cafes and transport facilities. Listings depend on OpenStreetMap coverage and are not endorsements or booking availability.</p>
-    </div>
-    <div class="container pb-5" id="city-places" data-cities-url="@Url.Action("Cities", "Trips")" data-places-url="@Url.Action("Nearby", "Explore")">
-        <div class="mz-card p-4">
-            <label class="mz-label" for="places-city">Select a Pakistani city</label>
-            <select id="places-city" class="form-select mt-2"><option value="">Loading cities...</option></select>
-            <p id="places-status" class="small text-mz-muted mt-2" role="status">Choose a city to search mapped places.</p>
+    <section class="ms-page container-xl" id="stays-screen"
+             data-cities-url="@Url.Action("Cities", "Trips")"
+             data-hotels-url="@Url.Action("Stays", "Explore")"
+             data-image-url="@Url.Action("PlaceImage", "Explore")">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div><div class="ms-eyebrow">Places to stay</div><h1 class="ms-display mt-2">Find a base for <span class="musafir-editorial">your next journey.</span></h1><p class="ms-muted mb-0">Browse community-mapped hotels, guest houses, hostels and resorts around Pakistani cities.</p></div>
+            <div style="min-width:min(100%,280px)"><label class="mz-label" for="stays-city">Choose destination</label><select id="stays-city" class="form-select"><option value="">Loading Pakistani cities…</option></select></div>
         </div>
-        <div class="row g-3 mt-2" id="places-results"></div>
-        <div class="row g-3 mt-2" id="nearby-results"></div>
-        <div class="mz-card p-4 mt-4"><h2 class="h5">Intercity booking and journey references</h2><p class="small text-mz-muted">These links take you to providers to verify schedules and book directly. Musafir does not receive live inventory or commissions.</p><div class="d-flex flex-wrap gap-3"><a href="https://www.rome2rio.com/" target="_blank" rel="noopener">Rome2Rio · compare journey modes ↗</a><a href="https://www.daewoo.com.pk/" target="_blank" rel="noopener">Daewoo Express ↗</a><a href="https://www.faisalmovers.com/" target="_blank" rel="noopener">Faisal Movers ↗</a><a href="https://natco.gov.pk/" target="_blank" rel="noopener">NATCO ↗</a><a href="https://www.piac.com.pk/" target="_blank" rel="noopener">PIA ↗</a><a href="https://www.airblue.com/" target="_blank" rel="noopener">Airblue ↗</a></div></div>
-        <p class="small text-mz-muted mt-4">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Verify opening hours, contact details, rates and availability directly before travelling. Musafir does not make bookings.</p>
-    </div>
+        <div class="d-flex flex-wrap gap-2 mb-3" id="stay-filters"><button class="ms-chip active" type="button" data-stay-type="all" aria-pressed="true">All stays</button><button class="ms-chip" type="button" data-stay-type="hotel" aria-pressed="false">Hotels</button><button class="ms-chip" type="button" data-stay-type="guest_house" aria-pressed="false">Guest houses</button><button class="ms-chip" type="button" data-stay-type="hostel" aria-pressed="false">Hostels</button><button class="ms-chip" type="button" data-stay-type="resort" aria-pressed="false">Resorts</button></div>
+        <div id="stays-status" class="small ms-muted mb-3" role="status">Choose a destination to load mapped stays.</div>
+        <div class="row g-4">
+            <div class="col-lg-7"><div class="row g-3" id="stays-list"></div></div>
+            <div class="col-lg-5"><div id="stays-map" class="ms-map" aria-label="Map of hotels and guest houses"></div><p class="small ms-muted mt-2">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Musafir does not verify room availability, rates or quality.</p></div>
+        </div>
+        <div class="ms-card p-3 mt-4"><strong>Before booking</strong><p class="small ms-muted mb-0 mt-1">Listings are sourced from OpenStreetMap and may be incomplete. Contact the property directly to confirm current rates, facilities and availability. <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> is not a booking service.</p></div>
+    </section>
 </div>
 @section Scripts {
-    <script src="~/js/musafir-directory.js" asp-append-version="true"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="~/js/musafir-stays.js" asp-append-version="true"></script>
 }

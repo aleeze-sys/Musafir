@@ -5,44 +5,42 @@
     var userManager = Context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
     var homeUser = await userManager.GetUserAsync(User);
     var firstName = (!string.IsNullOrWhiteSpace(homeUser?.FullName) ? homeUser!.FullName : "traveller").Split(' ')[0];
+    ViewData["Title"] = "Your Pakistan travel planner";
 }
 <link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
-<div class="mz">
-    <section class="mz-hero" style="--mz-hero: url('@Url.Content("~/images/hero.jpg")')">
-        <div class="container">
-            <div class="row g-4 align-items-center">
+<div class="mz ms-home">
+    <section class="ms-home-hero">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
                 <div class="col-lg-6">
-                    <span class="mz-welcome">Welcome back, @firstName</span>
-                    <h1>Travel Smarter Across Pakistan</h1>
-                    <p class="lead mt-3">Compare bus services, domestic flights, and private car estimates for your next intercity trip, or pick up where you left off on your saved itineraries.</p>
-                    <div class="d-flex flex-wrap gap-2 mt-4">
-                        <a class="btn btn-mz" href="#saved-trips"><i class="bi bi-bookmark-fill me-1"></i>View My Saved Trips</a>
-                        <a class="btn btn-light rounded-pill fw-bold" asp-controller="Trips" asp-action="Plan">Open Trip Planner</a>
+                    <div class="ms-eyebrow mb-3">Your Musafir workspace</div>
+                    <h1 class="ms-display">Welcome back, <span class="musafir-editorial">@firstName.</span></h1>
+                    <p class="lead mt-3 mb-4">Pick up a saved journey or compare the ways to reach your next destination.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-mz" asp-controller="Trips" asp-action="Compare"><i class="bi bi-bookmark me-1"></i>Saved trips</a>
+                        <a class="btn btn-mz-soft" asp-controller="Trips" asp-action="Plan">Plan a new journey</a>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    @{
-                        ViewData["MzDefaultStops"] = "Islamabad";
-                    }
-                    <partial name="~/Views/Home/_MzPlanner.cshtml" />
+                    <div class="ms-home-planner-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3"><span class="ms-eyebrow">Plan another journey</span><span class="small ms-muted">Your city directory</span></div>
+                        <partial name="~/Views/Home/_MzPlanner.cshtml" />
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <section id="saved-trips" class="mz-section pb-0">
+    <section id="saved-trips" class="mz-section pt-4">
         <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                <h2 class="h3 mb-0">Your Saved Journeys</h2>
-                <a class="btn btn-mz-soft" asp-controller="Trips" asp-action="Plan"><i class="bi bi-plus-lg me-1"></i>New Multi-Stop Trip</a>
+            <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+                <div><div class="ms-eyebrow mb-1">Your itineraries</div><h2 class="h3 mb-0">Saved journeys</h2></div>
+                <a class="btn btn-mz-soft" asp-controller="Trips" asp-action="Compare">View all saved trips <i class="bi bi-arrow-right ms-1"></i></a>
             </div>
             <div id="dashboard-saved-trips" class="row g-3" data-summary-url="@Url.Action("Summary", "Dashboard")">
                 <div class="col-12"><p class="text-mz-muted">Loading your saved trips...</p></div>
             </div>
         </div>
     </section>
-
     <partial name="~/Views/Home/_MzDestinations.cshtml" />
     <partial name="~/Views/Home/_MzTrust.cshtml" />
-    <partial name="~/Views/Home/_MzReviews.cshtml" />
 </div>

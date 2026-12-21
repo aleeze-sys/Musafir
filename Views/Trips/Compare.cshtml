@@ -3,36 +3,32 @@
 }
 <link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/musafir-routes.css" asp-append-version="true" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<div class="mz">
-    <div class="container mz-page-head">
-        <span class="mz-label">YOUR SAVED ITINERARIES</span>
-        <h1 class="h2 mt-2">Your trips, <em>best routes first.</em></h1>
-        <p class="text-mz-muted">Open a saved trip to see the best, cheapest and fastest ways to make it, with where to book each one.</p>
-        <a class="btn btn-mz" asp-controller="Trips" asp-action="Plan">+ Plan a new trip</a>
-    </div>
-    <div class="container pb-5" id="saved-trip-comparison"
-         data-mine-url="@Url.Action("Mine", "Trips")"
-         data-cities-url="@Url.Action("Cities", "Trips")"
-         data-fares-url="@Url.Action("CompareFares", "Trips")"
-         data-last-trip-id="@(ViewBag.LastSavedTripId ?? 0)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+<div class="mz ms-saved-page">
+    <section class="container mz-page-head">
+        <div class="ms-eyebrow">Your itineraries</div>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div><h1 class="ms-display mt-2">Your trips, <span class="musafir-editorial">ready when you are.</span></h1><p class="text-mz-muted mb-0">Open a saved journey to refresh its route options and compare each travel leg.</p></div>
+            <a class="btn btn-mz" asp-controller="Trips" asp-action="Plan"><i class="bi bi-plus-lg me-1"></i>New trip</a>
+        </div>
+    </section>
+    <section class="container pb-5" id="saved-trip-comparison"
+             data-mine-url="@Url.Action("Mine", "Trips")"
+             data-cities-url="@Url.Action("Cities", "Trips")"
+             data-fares-url="@Url.Action("CompareFares", "Trips")"
+             data-last-trip-id="@(ViewBag.LastSavedTripId ?? 0)">
         @Html.AntiForgeryToken()
+        <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Saved journeys</h2><span class="small ms-muted">Private to your account</span></div>
         <div id="saved-trip-list" class="row g-3"><div class="col-12"><p class="text-mz-muted">Loading your saved trips...</p></div></div>
-        <p id="comparison-status" class="small text-mz-muted mt-3" role="status"></p>
+        <p id="comparison-status" class="small text-mz-muted mt-3" role="status" aria-live="polite"></p>
         <section id="comparison-output" class="d-none mt-4">
-            <div class="mb-3"><span class="mz-label">ROUTES</span><h2 id="comparison-title" class="h4 mb-0">Selected trip</h2></div>
-            <div class="rt-layout">
-                <div>
-                    <div id="comparison-routes"></div>
-                    <div id="comparison-stays" class="rt-stays" data-stays-url="@Url.Action("Hotels", "Explore")"></div>
-                </div>
-                <div class="rt-map-wrap"><div id="rt-map"></div></div>
-            </div>
+            <div class="mb-3"><div class="ms-eyebrow">Route comparison</div><h2 id="comparison-title" class="h3 mb-0">Selected trip</h2></div>
+            <div class="rt-layout"><div><div id="comparison-routes"></div><div id="comparison-stays" class="rt-stays" data-stays-url="@Url.Action("Hotels", "Explore")"></div></div><div class="rt-map-wrap"><div id="rt-map" aria-label="Interactive saved trip route map"></div></div></div>
         </section>
-    </div>
+    </section>
 </div>
 @section Scripts {
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="~/js/musafir-routes.js" asp-append-version="true"></script>
     <script src="~/js/musafir-compare.js" asp-append-version="true"></script>
 }

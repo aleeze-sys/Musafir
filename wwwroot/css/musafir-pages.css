@@ -3,28 +3,28 @@
 
 /* Everything is scoped under .mz so your existing site.css is not affected */
 .mz {
-    --mz-primary: #00456D;
-    --mz-primary-2: #0B5D8F;
-    --mz-green: #1D6A51;
-    --mz-green-soft: #A7F2D2;
-    --mz-surface: #F8F9FE;
+    --mz-primary: #962313;
+    --mz-primary-2: #B83B28;
+    --mz-green: #1A6A55;
+    --mz-green-soft: #A6F2D6;
+    --mz-surface: #FCF9F6;
     --mz-card: #FFFFFF;
-    --mz-low: #F2F3F8;
-    --mz-mid: #ECEEF2;
-    --mz-ink: #191C1F;
-    --mz-muted: #41474F;
-    --mz-line: #C1C7D0;
-    --mz-sky: #E8F2FF;
-    --mz-sky-2: #CDE5FF;
+    --mz-low: #F6F3F0;
+    --mz-mid: #EAE8E5;
+    --mz-ink: #1C1C1A;
+    --mz-muted: #59413D;
+    --mz-line: #E0BFB9;
+    --mz-sky: #F6F3F0;
+    --mz-sky-2: #EAE8E5;
     --mz-error: #BA1A1A;
     --mz-error-bg: #FFDAD6;
-    font-family: "Instrument Sans", "DM Sans", sans-serif;
+    font-family: "Inter", Arial, sans-serif;
     color: var(--mz-ink);
     background: var(--mz-surface);
 }
 
     .mz h1, .mz h2, .mz h3, .mz h4 {
-        font-family: "Red Hat Text", "Instrument Sans", sans-serif;
+        font-family: "Inter Tight", "Inter", sans-serif;
         color: var(--mz-ink);
         letter-spacing: -.01em;
     }
@@ -46,7 +46,7 @@
         color: var(--mz-primary);
     }
 
-    /* buttons / inputs */
+    
     .mz .btn-mz {
         background: var(--mz-primary);
         color: #fff;
@@ -87,7 +87,7 @@
 
         .mz .form-control:focus, .mz .form-select:focus {
             border-color: var(--mz-primary);
-            box-shadow: 0 0 0 .2rem rgba(0,69,109,.15);
+            box-shadow: 0 0 0 .2rem rgba(150,35,19,.12);
         }
 
     .mz .mz-label {
@@ -413,3 +413,22 @@
 .mz .btn-light {
     border-radius: 50rem;
 }
+
+/* Cartographic screen primitives shared by the Stitch-derived pages. */
+.mz .ms-page { max-width: 1440px; margin: 0 auto; padding: 24px; }
+.mz .ms-eyebrow { color: var(--musafir-pine); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.mz .ms-display { max-width: 850px; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; }
+.mz .ms-card { overflow: hidden; border: 1px solid var(--musafir-line); border-radius: 12px; background: #fff; }
+.mz .ms-card-body { padding: 16px; }
+.mz .ms-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--musafir-line); border-radius: 9999px; color: var(--musafir-ink); background: #fff; font-size: 12px; font-weight: 600; }
+.mz .ms-chip.active, .mz .ms-chip[aria-pressed="true"] { border-color: var(--musafir-terracotta); color: #fff; background: var(--musafir-terracotta); }
+.mz .ms-map { width: 100%; min-height: 360px; border: 1px solid var(--musafir-line); border-radius: 12px; background: #E9E8E3; }
+.mz .ms-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--musafir-surface-low); }
+.mz .ms-muted { color: var(--musafir-muted); }
+.mz .ms-mono { font-family: "Red Hat Mono", monospace; font-variant-numeric: tabular-nums; }
+.mz .ms-divider { border-top: 1px solid var(--musafir-line); }
+.mz .ms-interactive { transition: transform 220ms cubic-bezier(.2,0,0,1), border-color 120ms ease-out, box-shadow 120ms ease-out; }
+.mz .ms-interactive:hover { transform: translateY(-2px); border-color: var(--musafir-terracotta); box-shadow: var(--musafir-shadow); }
+.mz .ms-auth-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--musafir-paper); }
+.mz .ms-auth-panel { width: min(100%, 480px); padding: clamp(24px, 5vw, 40px); border: 1px solid var(--musafir-line); border-radius: 16px; background: #fff; }
+.mz .ms-auth-panel .form-control { min-height: 46px; border-radius: 8px; }

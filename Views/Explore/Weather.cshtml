@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Weather forecast";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<div class="mz">
+    <section class="ms-page" id="weather-screen"
+             data-cities-url="@Url.Action("Cities", "Trips")"
+             data-weather-url="@Url.Action("Weather", "Explore")">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+            <div>
+                <div class="ms-eyebrow">Weather across Pakistan</div>
+                <h1 class="ms-display mt-2">Know the weather before <span class="musafir-editorial">you go.</span></h1>
+                <p class="ms-muted mb-0">Current conditions, hourly changes and a seven-day forecast for your selected city.</p>
+            </div>
+            <div class="d-flex flex-column" style="min-width:min(100%,280px)">
+                <label class="mz-label" for="weather-city">Choose a city</label>
+                <select class="form-select" id="weather-city"><option value="">Loading Pakistani cities…</option></select>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mb-4" id="weather-city-shortcuts" aria-label="Popular cities"></div>
+        <div class="row g-4 mb-4 align-items-start">
+            <div class="col-lg-8"><div id="weather-status" class="small ms-muted mb-3" role="status" aria-live="polite">Choose a city to load its forecast.</div>
+        <section id="weather-content" class="d-none">
+            <div class="ms-card p-4 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-7">
+                        <div class="ms-eyebrow" id="weather-city-name"></div>
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                            <div class="display-2 fw-bold tabular-nums" id="weather-current-temp">—</div>
+                            <div><div class="h5 mb-1" id="weather-condition">—</div><div class="small ms-muted">Feels like <span id="weather-feels-like">—</span>°C</div></div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="row g-3">
+                            <div class="col-6"><div class="ms-eyebrow">Humidity</div><div class="h4 mb-0 tabular-nums" id="weather-humidity">—</div></div>
+                            <div class="col-6"><div class="ms-eyebrow">Wind</div><div class="h4 mb-0 tabular-nums" id="weather-wind">—</div></div>
+                            <div class="col-6"><div class="ms-eyebrow">Precipitation</div><div class="h4 mb-0 tabular-nums" id="weather-rain">—</div></div>
+                            <div class="col-6"><div class="ms-eyebrow">Forecast</div><div class="h4 mb-0">7 days</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between gap-3 mb-3"><h2 class="h4 mb-0">Hourly forecast</h2><span class="small ms-muted">Next 24 hours · local time</span></div>
+            <div class="d-flex gap-2 overflow-auto pb-3 mb-4" id="weather-hourly" aria-live="polite"></div>
+            <h2 class="h4 mb-3">7-day outlook</h2>
+            <div class="row g-3" id="weather-daily"></div>
+            <p class="small ms-muted mt-4 mb-0">Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts are model estimates and are not road-safety or travel advisories.</p>
+            </section></div>
+            <div class="col-lg-4"><div id="weather-map" class="ms-map" style="min-height:360px" aria-label="Map of Pakistani cities"></div><p class="small ms-muted mt-2">Select a map marker to view that city's forecast.</p></div>
+        </div>
+    </section>
+</div>
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="~/js/musafir-weather.js" asp-append-version="true"></script>
+}

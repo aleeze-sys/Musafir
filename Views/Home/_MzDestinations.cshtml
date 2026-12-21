@@ -1,64 +1,41 @@
-﻿<section id="explore-features" class="mz-section">
+@using musafir.Models
+@{
+    var featuredCities = ViewBag.FeaturedCities as IReadOnlyList<City> ?? Array.Empty<City>();
+}
+<section id="explore-features" class="mz-section">
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
             <div>
-                <h2 class="h3 mb-1">Top Pakistani Destinations</h2>
-                <p class="text-mz-muted mb-0">Explore intercity hubs with estimated starting fares, must-visit landmarks, and local stay options.</p>
+                <div class="ms-eyebrow mb-2">Explore the map</div>
+                <h2 class="h3 mb-1">Explore Pakistani destinations</h2>
+                <p class="text-mz-muted mb-0">Choose a city from the Musafir database and build a route to it.</p>
             </div>
-            <a class="btn btn-mz-soft" href="@Url.Action("Directory", "Explore")">See all destinations <i class="bi bi-arrow-right ms-1"></i></a>
+            <a class="btn btn-mz-soft" asp-controller="Explore" asp-action="Attractions">Explore attractions <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
-        <div class="row g-4">
-            <div class="col-md-6 col-lg-4">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Hunza" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Attabad Lake in Hunza Valley" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h3 class="h5 mb-0"><i class="bi bi-geo-alt-fill text-mz-primary me-1"></i>Hunza Valley</h3><small class="text-mz-muted">Gilgit-Baltistan</small></div>
-                            <span class="mz-rating"><i class="bi bi-star-fill"></i> 4.9</span>
-                        </div>
-                        <p class="small text-mz-muted mt-3 mb-1 fw-bold">Must-Visit:</p>
-                        <ul class="small ps-3 mb-3"><li>Baltit &amp; Altit Forts</li><li>Attabad Lake</li><li>Passu Cones &amp; Hussaini Bridge</li></ul>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div><span class="mz-fare">From PKR 8,500</span><br /><small class="text-mz-muted">Bus · Car · Air</small></div>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Hunza" })">Plan Route</a>
-                        </div>
+        @if (featuredCities.Count == 0)
+        {
+            <div class="mz-card p-4"><p class="mb-0 text-mz-muted">No cities are currently available. Please check the database connection and city records.</p></div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var city in featuredCities)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <article class="mz-card h-100">
+                            <img class="mz-card-img" data-place="@city.Name" src="@Url.Content("~/images/place-fallback.svg")" alt="Places and landscape in @city.Name" loading="lazy" />
+                            <div class="p-3">
+                                <div class="ms-eyebrow">@city.Province</div>
+                                <h3 class="h5 mt-1 mb-3"><i class="bi bi-geo-alt-fill text-mz-primary me-1"></i>@city.Name</h3>
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="small text-mz-muted">@city.Latitude.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture), @city.Longitude.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)</span>
+                                    <a class="btn btn-mz-soft btn-sm" asp-controller="Trips" asp-action="Plan" asp-route-dest="@city.Name">Plan route</a>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                </article>
+                }
             </div>
-            <div class="col-md-6 col-lg-4">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Lahore" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Badshahi Mosque in Lahore" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h3 class="h5 mb-0"><i class="bi bi-geo-alt-fill text-mz-primary me-1"></i>Lahore</h3><small class="text-mz-muted">Cultural Heart of Punjab</small></div>
-                            <span class="mz-rating"><i class="bi bi-star-fill"></i> 4.8</span>
-                        </div>
-                        <p class="small text-mz-muted mt-3 mb-1 fw-bold">Must-Visit:</p>
-                        <ul class="small ps-3 mb-3"><li>Badshahi Mosque &amp; Lahore Fort</li><li>Shalimar Gardens</li><li>Walled City Food Street</li></ul>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div><span class="mz-fare">From PKR 2,200</span><br /><small class="text-mz-muted">M-2 · Rail · Air</small></div>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Islamabad", dest = "Lahore" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Skardu" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Shangrila Lake in Skardu" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h3 class="h5 mb-0"><i class="bi bi-geo-alt-fill text-mz-primary me-1"></i>Skardu</h3><small class="text-mz-muted">Gateway to Baltistan</small></div>
-                            <span class="mz-rating"><i class="bi bi-star-fill"></i> 4.9</span>
-                        </div>
-                        <p class="small text-mz-muted mt-3 mb-1 fw-bold">Must-Visit:</p>
-                        <ul class="small ps-3 mb-3"><li>Shangrila Resort &amp; Upper Kachura</li><li>Deosai National Park</li><li>Katpana Cold Desert</li></ul>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div><span class="mz-fare">From PKR 14,500</span><br /><small class="text-mz-muted">PIA Air · KKH Bus</small></div>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Skardu" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
+        }
     </div>
 </section>

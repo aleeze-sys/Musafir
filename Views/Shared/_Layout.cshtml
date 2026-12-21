@@ -12,11 +12,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
-          rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/musafir-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/musafir-routes.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -74,12 +75,13 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-area=""
-                               asp-controller="Explore"
-                               asp-action="Directory">
-                                Explore
-                            </a>
+                            <a class="nav-link" asp-area="" asp-controller="Explore" asp-action="Attractions">Attractions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Explore" asp-action="Stays">Hotels</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Explore" asp-action="WeatherForecast">Weather</a>
                         </li>
 
                         <li class="nav-item">
@@ -123,9 +125,13 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#about">
-                                About
-                            </a>
+                            <a class="nav-link" asp-area="" asp-controller="Explore" asp-action="Attractions">Attractions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Explore" asp-action="Stays">Stays</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Explore" asp-action="WeatherForecast">Weather</a>
                         </li>
 
                     </ul>

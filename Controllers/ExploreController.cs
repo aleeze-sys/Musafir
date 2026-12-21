@@ -22,15 +22,43 @@ namespace musafir.Controllers
             _images = images;
         }
 
+        [AllowAnonymous]
         public IActionResult Directory()
+        {
+            return RedirectToAction(nameof(Attractions));
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> Stays(int? cityId, CancellationToken cancellationToken)
+        {
+            if (!cityId.HasValue) return View();
+            var city = await _cities.GetByIdAsync(cityId.Value);
+            if (city == null) return NotFound(new { message = "Choose a valid Pakistani city." });
+            var stays = await _travelData.GetStaysAsync(city, cancellationToken);
+            Response.Headers.CacheControl = "public,max-age=900";
+            return Json(new
+            {
+                city = city.Name,
+                latitude = city.Latitude,
+                longitude = city.Longitude,
+                source = "OpenStreetMap contributors",
+                bookingUrl = musafir.Services.Transport.BookingLinks.HotelSearch(city.Name, null),
+                googleUrl = musafir.Services.Transport.BookingLinks.GoogleHotels(city.Name),
+                stays
+            });
+        }
+
+        [AllowAnonymous]
+        public IActionResult Attractions()
         {
             return View();
         }
 
-        [Authorize]
-        public IActionResult Stays()
+        [AllowAnonymous]
+        public IActionResult WeatherForecast()
         {
-            return View();
+            return View("Weather");
         }
 
 
@@ -40,28 +68,24 @@ namespace musafir.Controllers
         public async Task<IActionResult> PlaceImage(string name, CancellationToken cancellationToken)
         {
             var image = await _images.GetAsync(name, cancellationToken);
-            if (image == null) return NotFound();
             Response.Headers.CacheControl = "public,max-age=86400";
-            return Json(new { url = image.Url, source = image.SourcePage });
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Hotels(int cityId, CancellationToken cancellationToken)
-        {
-            var city = await _cities.GetByIdAsync(cityId);
-            if (city == null) return NotFound(new { message = "Choose a valid Pakistani city." });
-            var stays = await _travelData.GetStaysAsync(city, cancellationToken);
             return Json(new
             {
-                city = city.Name,
-                source = "OpenStreetMap contributors",
-                bookingUrl = musafir.Services.Transport.BookingLinks.HotelSearch(city.Name, null),
-                googleUrl = musafir.Services.Transport.BookingLinks.GoogleHotels(city.Name),
-                stays
+                url = image?.Url ?? Url.Content("~/images/place-fallback.svg"),
+                source = image?.SourcePage,
+                fallback = image == null
             });
         }
 
         [HttpGet]
+        [AllowAnonymous]
+        public Task<IActionResult> Hotels(int cityId, CancellationToken cancellationToken)
+        {
+            return Stays(cityId, cancellationToken);
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Weather(int cityId, CancellationToken cancellationToken)
         {
             var city = await _cities.GetByIdAsync(cityId);
@@ -72,15 +96,18 @@ namespace musafir.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Nearby(int cityId, CancellationToken cancellationToken)
         {
             var city = await _cities.GetByIdAsync(cityId);
             if (city == null) return NotFound(new { message = "Choose a valid Pakistani city." });
             var places = await _travelData.GetNearbyAsync(city, cancellationToken);
-            return Json(new { city = city.Name, source = "OpenStreetMap contributors", places });
+            Response.Headers.CacheControl = "public,max-age=900";
+            return Json(new { city = city.Name, latitude = city.Latitude, longitude = city.Longitude, source = "OpenStreetMap contributors", places });
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Places(int cityId)
         {
             var city = await _cities.GetByIdAsync(cityId);

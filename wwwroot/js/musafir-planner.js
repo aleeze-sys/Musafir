@@ -2,10 +2,16 @@
     'use strict';
     const quickPlanner = document.getElementById('mz-planner');
     if (quickPlanner) {
+        const origin = document.getElementById('mz-origin');
+        const destination = document.getElementById('mz-dest');
         const stopBox = document.getElementById('mz-stops');
         const stopHint = document.getElementById('mz-stops-hint');
         const addButton = document.getElementById('mz-add-stop');
-        const cityNames = Array.from(quickPlanner.querySelectorAll('select option')).map(x => x.value).filter(Boolean);
+        const submitButton = document.getElementById('mz-submit');
+        let cityNames = [];
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
         function refreshQuickStops() {
             const rows = stopBox.querySelectorAll('select');
             rows.forEach((select, index) => { select.setAttribute('aria-label', 'Stop ' + (index + 1)); });
@@ -23,9 +29,28 @@
             row.append(select, remove); stopBox.appendChild(row); refreshQuickStops();
         }
         addButton?.addEventListener('click', () => addQuickStop());
-        const defaults = (quickPlanner.dataset.defaultStops || '').split(',').filter(Boolean);
-        defaults.forEach(addQuickStop);
-        refreshQuickStops();
+        document.getElementById('mz-swap-cities')?.addEventListener('click', () => {
+            const value = origin.value; origin.value = destination.value; destination.value = value;
+        });
+        fetch(quickPlanner.dataset.citiesUrl, { headers: { 'Accept': 'application/json' } })
+            .then(response => { if (!response.ok) throw new Error('Could not load cities.'); return response.json(); })
+            .then(cities => {
+                cityNames = cities.map(city => city.name);
+                const options = '<option value="">Choose a city</option>' + cities.map(city => `<option value="${escapeHtml(city.name)}">${escapeHtml(city.name)} · ${escapeHtml(city.province)}</option>`).join('');
+                origin.innerHTML = options;
+                destination.innerHTML = options;
+                const findName = name => cityNames.find(value => value.toLowerCase() === String(name || '').toLowerCase());
+                origin.value = findName('Lahore') || cityNames[0] || '';
+                destination.value = findName('Skardu') || cityNames[1] || '';
+                (quickPlanner.dataset.defaultStops || '').split(',').filter(Boolean).forEach(name => { const match = findName(name.trim()); if (match) addQuickStop(match); });
+                submitButton.disabled = cities.length < 2;
+                refreshQuickStops();
+            })
+            .catch(() => {
+                origin.innerHTML = '<option value="">Cities unavailable</option>';
+                destination.innerHTML = '<option value="">Cities unavailable</option>';
+                stopHint.textContent = 'Pakistani cities could not be loaded from SQL Server. Please refresh later.';
+            });
     }
 
     const dashboardTrips = document.getElementById('dashboard-saved-trips');
@@ -56,6 +81,7 @@
     const $message = $('#planner-message');
     const $find = $('#find-routes');
     const $save = $('#save-trip');
+    const $saveGuest = $('#save-trip-guest');
     let cities = [];
     let cityIndex = {};
     const token = $('input[name="__RequestVerificationToken"]').val();
@@ -76,7 +102,7 @@
         const $row = $('<div class="d-flex gap-2 align-items-center"></div>');
         const $select = $('<select class="form-select form-select-sm trip-stop-select" aria-label="Stop"></select>').html(optionList(selectedId));
         const $remove = $('<button type="button" class="btn btn-outline-secondary btn-sm" aria-label="Remove stop">Remove</button>');
-        $remove.on('click', function () { $row.remove(); $save.addClass('d-none'); });
+        $remove.on('click', function () { $row.remove(); $save.addClass('d-none'); $saveGuest.addClass('d-none'); });
         $row.append($select, $remove);
         $stops.append($row);
     }
@@ -101,7 +127,14 @@
     }
 
     $('#add-trip-stop').on('click', () => addStop());
-    $origin.add($destination).add('#trip-date').add('#trip-travellers').on('change', () => $save.addClass('d-none'));
+    $('#swap-trip-cities').on('click', function () {
+        const currentOrigin = $origin.val();
+        $origin.val($destination.val());
+        $destination.val(currentOrigin);
+        $save.addClass('d-none');
+        $saveGuest.addClass('d-none');
+    });
+    $origin.add($destination).add('#trip-date').add('#trip-travellers').on('change', () => { $save.addClass('d-none'); $saveGuest.addClass('d-none'); });
 
     $find.on('click', function () {
         const error = validateRoute();
@@ -114,6 +147,7 @@
                 MusafirRoutes.render($('#trip-routes'), data, cityIndex);
                 MusafirRoutes.renderStays($('#trip-stays'), data);
                 $save.removeClass('d-none').prop('disabled', false).text('Save this trip');
+                $saveGuest.removeClass('d-none');
                 message('', false);
                 document.getElementById('trip-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
             })

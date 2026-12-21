@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace musafir.Services;
@@ -54,7 +54,7 @@ public sealed class DestinationImageService
         name = (name ?? "").Trim();
         if (name.Length == 0 || name.Length > 60) return null;
         var key = "destimg:" + name.ToLowerInvariant();
-        if (_cache.TryGetValue(key, out DestinationImage? cached)) return cached;
+        if (_cache.TryGetValue(key, out ImageCacheEntry? cached)) return cached?.Image;
 
         var title = WikiTitles.TryGetValue(name, out var t) ? t : name;
         var url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + Uri.EscapeDataString(title.Replace(' ', '_'));
@@ -64,30 +64,37 @@ public sealed class DestinationImageService
             client.Timeout = TimeSpan.FromSeconds(8);
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             // Wikimedia asks every client to identify itself.
-            req.Headers.UserAgent.ParseAdd("MusafirPakistanTripPlanner/1.0 (student project; contact: site owner)");
-            using var res = await client.SendAsync(req, ct);
-            if (!res.IsSuccessStatusCode) { _cache.Set(key, (DestinationImage?)null, TimeSpan.FromHours(1)); return null; }
+            req.Headers.UserAgent.ParseAdd("MusafirPakistanTripPlanner/1.0 (Pakistan travel planning application)");
+            req.Headers.Accept.ParseAdd("application/json");
+            using var res = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+            if (!res.IsSuccessStatusCode) { _cache.Set(key, new ImageCacheEntry(null), TimeSpan.FromHours(1)); return null; }
             using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync(ct));
             var root = doc.RootElement;
             string? src = null;
             if (root.TryGetProperty("thumbnail", out var th) && th.TryGetProperty("source", out var s1)) src = s1.GetString();
-            // The default thumbnail is small. 960px is one of Wikimedia's standard sizes.
-            if (src != null) src = System.Text.RegularExpressions.Regex.Replace(src, @"/\d+px-", "/960px-");
-            else if (root.TryGetProperty("originalimage", out var og) && og.TryGetProperty("source", out var s2)) src = s2.GetString();
-            if (src == null || !src.StartsWith("https://upload.wikimedia.org/")) { _cache.Set(key, (DestinationImage?)null, TimeSpan.FromHours(6)); return null; }
+            // The REST summary thumbnail is preferred because it is already resized for cards.
+            // Fall back to originalimage only when Wikipedia has no thumbnail rendition.
+            if (string.IsNullOrWhiteSpace(src) && root.TryGetProperty("originalimage", out var og) && og.TryGetProperty("source", out var s2)) src = s2.GetString();
+            if (string.IsNullOrWhiteSpace(src) || !Uri.TryCreate(src, UriKind.Absolute, out var imageUri) || imageUri.Scheme != Uri.UriSchemeHttps || !imageUri.Host.Equals("upload.wikimedia.org", StringComparison.OrdinalIgnoreCase))
+            {
+                _cache.Set(key, new ImageCacheEntry(null), TimeSpan.FromHours(6));
+                return null;
+            }
 
             var page = root.TryGetProperty("content_urls", out var cu) && cu.TryGetProperty("desktop", out var d) && d.TryGetProperty("page", out var p)
                 ? p.GetString() : "https://en.wikipedia.org/wiki/" + Uri.EscapeDataString(title.Replace(' ', '_'));
             var image = new DestinationImage(name, src, page ?? "");
-            _cache.Set(key, image, TimeSpan.FromDays(7));
+            _cache.Set(key, new ImageCacheEntry(image), TimeSpan.FromDays(7));
             return image;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
         {
             _log.LogWarning(ex, "Wikipedia image lookup failed for {Name}", name);
+            _cache.Set(key, new ImageCacheEntry(null), TimeSpan.FromMinutes(30));
             return null;
         }
     }
 }
 
 public sealed record DestinationImage(string Name, string Url, string SourcePage);
+internal sealed record ImageCacheEntry(DestinationImage? Image);

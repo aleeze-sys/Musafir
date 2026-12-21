@@ -29,7 +29,7 @@
         var tags = (o.tags || []).map(function (t) { return '<span class="rt-tag rt-tag-' + t.toLowerCase() + '">' + esc(t) + '</span>'; }).join('');
         var modes = (o.modes || []).map(icon).join('<i class="bi bi-chevron-right rt-sep"></i>');
         var total = travellers > 1 ? '<div class="small text-mz-muted">about ' + range(o.fareMin * travellers, o.fareMax * travellers) + ' for ' + travellers + '</div>' : '';
-        return '<article class="rt-option' + (i === 0 ? ' open' : '') + '" data-i="' + i + '">' +
+        return '<article class="rt-option' + (i === 0 ? ' open' : '') + '" data-i="' + i + '" data-mode="' + esc((o.modes || []).join(',')) + '">' +
             '<button type="button" class="rt-head" aria-expanded="' + (i === 0) + '">' +
             '<div class="rt-head-main"><div class="rt-title">' + esc(o.title) + ' ' + tags + '</div>' +
             '<div class="rt-meta"><span class="rt-modes">' + modes + '</span><span>' + dur(o.hours) + '</span></div></div>' +
@@ -42,7 +42,7 @@
         if (!w.L || !document.getElementById('rt-map') || !option) return;
         if (!map) {
             map = L.map('rt-map', { scrollWheelZoom: false }).setView([30.4, 70.5], 5);
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
         }
         if (layer) layer.remove();
         layer = L.layerGroup().addTo(map);
@@ -50,11 +50,11 @@
         (option.cities || []).forEach(function (name, idx) {
             var c = cityIndex[name.toLowerCase()]; if (!c) return;
             pts.push(c);
-            L.circleMarker(c, { radius: 7, color: '#4e57d4', fillColor: '#fff', fillOpacity: 1, weight: 3 }).addTo(layer).bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -6] });
+            L.circleMarker(c, { radius: 7, color: '#962313', fillColor: '#fff', fillOpacity: 1, weight: 3 }).addTo(layer).bindTooltip(name, { permanent: true, direction: 'top', offset: [0, -6] });
         });
         for (var k = 0; k < pts.length - 1; k++) {
             var mode = (option.modes || [])[k];
-            L.polyline([pts[k], pts[k + 1]], { color: mode === 'flight' ? '#e8590c' : '#4e57d4', weight: 4, dashArray: mode === 'flight' ? '8 8' : null, opacity: .85 }).addTo(layer);
+            L.polyline([pts[k], pts[k + 1]], { color: mode === 'flight' ? '#962313' : '#1A6A55', weight: 4, dashArray: mode === 'flight' ? '8 8' : null, opacity: .85 }).addTo(layer);
         }
         if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [40, 40] });
         setTimeout(function () { map.invalidateSize(); }, 50);
@@ -90,15 +90,22 @@
 
     function render(root, data, cityIndex) {
         var multi = data.sections.length > 1, html = '';
-        if (data.summary) {
-            html += '<div class="rt-summary"><span class="mz-label">WHOLE TRIP, BEST OPTIONS</span><div class="rt-summary-line"><strong>' + esc(data.summary.title) + '</strong></div>' +
-                '<div class="small text-mz-muted">' + dur(data.summary.hours) + ' \u00b7 ' + range(data.summary.fareMin, data.summary.fareMax) + ' per person</div></div>';
-        }
+        html += '<header class="rt-summary"><span class="mz-label">YOUR TRIP OVERVIEW</span><h2 class="h4 mt-1 mb-2">' + esc(data.origin) + ' <span aria-hidden="true">→</span> ' + esc(data.destination) + '</h2>' +
+            '<div class="small text-mz-muted">' + (data.travelDate ? esc(new Date(data.travelDate).toLocaleDateString()) + ' · ' : '') + esc(data.travellers) + ' traveller(s) · ' + esc(data.sections.length) + ' travel leg(s)</div>' +
+            (data.summary ? '<div class="rt-summary-line mt-2"><strong>Suggested combination: ' + esc(data.summary.title) + '</strong></div><div class="small text-mz-muted">' + dur(data.summary.hours) + ' · ' + range(data.summary.fareMin, data.summary.fareMax) + ' per person</div>' : '') + '</header>';
         data.sections.forEach(function (sec, si) {
             var n = sec.options.length;
             html += '<section class="rt-section" data-s="' + si + '"><h2 class="' + (multi ? 'h5' : 'h4') + ' rt-heading">' +
                 (n ? n + (n === 1 ? ' way' : ' ways') + ' to travel from ' : 'Getting from ') + esc(sec.from) + ' to ' + esc(sec.to) + '</h2>';
-            html += n ? sec.options.map(function (o, i) { return optionHtml(o, i, data.travellers); }).join('') : '<div class="rt-empty">' + esc(sec.message || 'No route found.') + '</div>';
+            if (n) {
+                html += '<div class="d-flex flex-wrap gap-2 mb-3 rt-filters" role="group" aria-label="Filter transport options"><button type="button" class="ms-chip active" data-filter="all" aria-pressed="true">All options</button>';
+                var modes = Array.from(new Set(sec.options.reduce(function (all, option) { return all.concat(option.modes || []); }, [])));
+                modes.forEach(function (mode) { html += '<button type="button" class="ms-chip" data-filter="' + esc(mode) + '" aria-pressed="false">' + esc(mode.charAt(0).toUpperCase() + mode.slice(1)) + '</button>'; });
+                html += '</div>';
+                html += sec.options.map(function (o, i) { return optionHtml(o, i, data.travellers); }).join('');
+            } else {
+                html += '<div class="rt-empty">' + esc(sec.message || 'No route found.') + '</div>';
+            }
             html += '</section>';
         });
         html += '<p class="small text-mz-muted mt-3">' + esc(data.disclaimer) + (data.networkReviewed ? ' Route table last reviewed ' + esc(data.networkReviewed) + '.' : '') + '</p>';
@@ -111,7 +118,23 @@
             if (open) { art.addClass('open'); $(this).attr('aria-expanded', 'true'); }
             if (open) drawMap(data.sections[sec.data('s')].options[art.data('i')], cityIndex);
         });
-        var first = data.sections.find(function (s) { return s.options.length; });
+        root.find('.rt-filters').on('click', '[data-filter]', function () {
+            var button = $(this), filter = button.data('filter'), section = button.closest('.rt-section');
+            button.siblings('[data-filter]').removeClass('active').attr('aria-pressed', 'false');
+            button.addClass('active').attr('aria-pressed', 'true');
+            section.find('.rt-option').each(function () {
+                var modes = String($(this).data('mode') || '').split(',');
+                var show = filter === 'all' || modes.indexOf(filter) >= 0;
+                $(this).toggleClass('d-none', !show);
+                if (!show) $(this).removeClass('open');
+            });
+            var firstVisible = section.find('.rt-option:visible').first();
+            if (firstVisible.length) {
+                firstVisible.addClass('open').find('.rt-head').attr('aria-expanded', 'true');
+                drawMap(data.sections[section.data('s')].options[firstVisible.data('i')], cityIndex);
+            }
+        });
+        var first = data.sections.find(function (section) { return section.options.length; });
         if (first) drawMap(first.options[0], cityIndex);
     }
 

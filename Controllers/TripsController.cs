@@ -30,6 +30,7 @@ namespace musafir.Controllers
             _network = network;
         }
 
+        [AllowAnonymous]
         public IActionResult Plan()
         {
             ViewBag.LastTripTitle = HttpContext.Session.GetString("LastTripTitle");
@@ -90,6 +91,7 @@ namespace musafir.Controllers
         }
 
         /// <summary>Search only. Nothing is written to the database; the person can save the trip afterwards.</summary>
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> FindRoutes(SaveTripRequest request)

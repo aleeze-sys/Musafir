@@ -1,8 +1,7 @@
 ﻿@{
     var isAuth = User.Identity?.IsAuthenticated == true;
-    ViewData["Title"] = isAuth ? "Home" : "Pakistan Intercity Travel Planner";
+    ViewData["Title"] = isAuth ? "Your Musafir workspace" : "Discover how to get anywhere in Pakistan";
 }
-
 @if (isAuth)
 {
     <partial name="_HomeAuth" />
@@ -11,7 +10,6 @@ else
 {
     <partial name="_HomeGuest" />
 }
-
 @section Scripts {
     <script src="~/js/musafir-planner.js" asp-append-version="true"></script>
 }

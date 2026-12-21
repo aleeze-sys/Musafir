@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
     'use strict';
     var search = document.getElementById('dest-search');
     var filters = document.getElementById('dest-filters');
@@ -7,18 +7,23 @@
         var empty = document.getElementById('dest-empty');
         var region = 'all';
         function apply() {
-            var q = search.value.trim().toLowerCase(), shown = 0;
-            items.forEach(function (el) {
-                var ok = (region === 'all' || el.dataset.region === region) && (!q || el.dataset.name.indexOf(q) > -1);
-                el.classList.toggle('d-none', !ok); if (ok) shown++;
+            var query = search.value.trim().toLowerCase();
+            var shown = 0;
+            items.forEach(function (element) {
+                var matches = (region === 'all' || element.dataset.region === region) && (!query || (element.dataset.name || '').indexOf(query) > -1);
+                element.classList.toggle('d-none', !matches);
+                if (matches) shown++;
             });
             if (empty) empty.classList.toggle('d-none', shown !== 0);
         }
         search.addEventListener('input', apply);
-        filters.addEventListener('click', function (e) {
-            var b = e.target.closest('.mz-pill'); if (!b) return;
-            filters.querySelectorAll('.mz-pill').forEach(function (p) { p.classList.remove('active'); });
-            b.classList.add('active'); region = b.dataset.region; apply();
+        filters.addEventListener('click', function (event) {
+            var button = event.target.closest('.mz-pill');
+            if (!button) return;
+            filters.querySelectorAll('.mz-pill').forEach(function (pill) { pill.classList.remove('active'); });
+            button.classList.add('active');
+            region = button.dataset.region || 'all';
+            apply();
         });
     }
 
@@ -29,32 +34,47 @@
     var places = document.getElementById('places-results');
     var weather = document.getElementById('destination-weather');
     var nearby = document.getElementById('nearby-results');
-    function esc(value) { return $('<div>').text(value == null ? '' : String(value)).html(); }
-    function card(title, subtitle, detail) {
-        return '<div class="col-md-6 col-lg-4"><article class="mz-card p-3 h-100"><h3 class="h6">' + esc(title) + '</h3><div class="mz-label">' + esc(subtitle) + '</div><p class="small text-mz-muted mt-2 mb-0">' + esc(detail || '') + '</p></article></div>';
+    var mapElement = document.getElementById('directory-map');
+    var directoryMap = null;
+    var directoryMarkers = window.L && mapElement ? L.map(mapElement).setView([30.3753, 69.3451], 5) : null;
+    if (directoryMarkers) { L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(directoryMarkers); directoryMap = L.featureGroup().addTo(directoryMarkers); }
+    function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
     }
-    $.get(root.dataset.citiesUrl).done(function (cities) {
-        city.innerHTML = '<option value="">Choose a city</option>' + cities.map(c => '<option value="' + c.id + '">' + esc(c.name) + ' · ' + esc(c.province) + '</option>').join('');
-    }).fail(function () { city.innerHTML = '<option value="">Cities unavailable</option>'; status.textContent = 'Could not load cities.'; });
+    function placeCard(item, cityName) {
+        var image = item.imageUrl || '/images/place-fallback.svg';
+        var mapLink = item.latitude != null && item.longitude != null
+            ? '<a href="https://www.openstreetmap.org/?mlat=' + Number(item.latitude) + '&mlon=' + Number(item.longitude) + '#map=16/' + Number(item.latitude) + '/' + Number(item.longitude) + '" target="_blank" rel="noopener noreferrer">View map</a>' : '';
+        return '<div class="col-md-6 col-lg-4"><article class="ms-card h-100"><img class="ms-photo" src="' + esc(image) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'/images/place-fallback.svg\';"><div class="ms-card-body"><div class="ms-eyebrow">' + esc(item.category) + '</div><h3 class="h6 mt-1">' + esc(item.name) + '</h3><p class="small ms-muted">' + esc(item.description || item.source || 'Place in ' + cityName) + '</p>' + mapLink + '</div></article></div>';
+    }
+
+    fetch(root.dataset.citiesUrl).then(function (response) { if (!response.ok) throw new Error(); return response.json(); })
+        .then(function (cities) {
+            city.innerHTML = '<option value="">Choose a city</option>' + cities.map(function (item) { return '<option value="' + Number(item.id) + '">' + esc(item.name) + ' · ' + esc(item.province) + '</option>'; }).join('');
+        })
+        .catch(function () { city.innerHTML = '<option value="">Cities unavailable</option>'; status.textContent = 'Could not load cities from SQL Server.'; });
 
     city.addEventListener('change', function () {
-        var id = this.value; if (places) places.innerHTML = ''; if (weather) weather.innerHTML = ''; if (nearby) nearby.innerHTML = '';
+        var id = this.value;
+        [places, weather, nearby].forEach(function (element) { if (element) element.innerHTML = ''; });
         if (!id) { status.textContent = 'Choose a city to load its live data.'; return; }
-        status.textContent = 'Loading destination information...';
-        if (places) $.get(root.dataset.placesUrl, { cityId: id }).done(function (data) {
-            var entries = (data.attractions || []).concat(data.services || []);
-            places.innerHTML = entries.length ? entries.map(x => card(x.name, x.category + ' · ' + x.kind, x.description)).join('') : '<p class="text-mz-muted">No locally stored places for this city.</p>';
-            status.textContent = 'Local directory: ' + entries.length + ' entries for ' + data.city.name + '.';
-        }).fail(function () { status.textContent = 'Local directory data is unavailable.'; });
-        if (weather) $.get('/Explore/Weather', { cityId: id }).done(function (w) {
-            var today = w.dates && w.dates.length ? w.dates[0] : '';
-            weather.innerHTML = '<div class="col-12"><article class="mz-card p-3"><div class="d-flex flex-wrap justify-content-between gap-3"><div><span class="mz-label">CURRENT WEATHER · ' + esc(w.city) + '</span><h3 class="h3 mb-1">' + Number(w.temperatureC).toFixed(1) + '°C · ' + esc(w.condition) + '</h3><p class="small text-mz-muted mb-0">Feels like ' + Number(w.feelsLikeC).toFixed(1) + '°C · Humidity ' + w.humidityPercent + '% · Wind ' + Number(w.windKmh).toFixed(1) + ' km/h</p></div><div class="text-md-end"><span class="mz-label">RAIN NOW</span><div class="h4 mb-0">' + Number(w.precipitationMm).toFixed(1) + ' mm</div></div></div><div class="row g-2 mt-2">' + w.dates.map((d, i) => '<div class="col"><div class="mz-summary p-2"><small>' + esc(d) + '</small><div><strong>' + Number(w.maxTemps[i]).toFixed(0) + '° / ' + Number(w.minTemps[i]).toFixed(0) + '°</strong></div><small>Rain chance ' + w.rainChance[i] + '%</small></div></div>').join('') + '</div><p class="small text-mz-muted mt-2 mb-0">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecasts are model estimates, not road-safety advisories.</p></article></div>';
-        }).fail(function () { weather.innerHTML = '<div class="col-12"><p class="small text-mz-muted">Weather service temporarily unavailable.</p></div>'; });
-        if (nearby) $.get('/Explore/Nearby', { cityId: id }).done(function (data) {
-            nearby.innerHTML = data.places.length ? data.places.map(p => {
-                var map = p.latitude != null && p.longitude != null ? ' · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=' + p.latitude + '&mlon=' + p.longitude + '#map=16/' + p.latitude + '/' + p.longitude + '">Map</a>' : '';
-                return '<div class="col-md-6 col-lg-4"><article class="mz-card p-3 h-100"><h3 class="h6">' + esc(p.name) + '</h3><span class="mz-label">' + esc(p.category) + '</span><p class="small text-mz-muted mb-0 mt-2">OpenStreetMap' + map + '</p></article></div>';
-            }).join('') : '<div class="col-12"><p class="small text-mz-muted">No mapped places found, or the public map service is busy. Try again later.</p></div>';
-        }).fail(function () { nearby.innerHTML = '<div class="col-12"><p class="small text-mz-muted">Nearby map data is temporarily unavailable.</p></div>'; });
+        status.textContent = 'Loading destination information…';
+        fetch(root.dataset.nearbyUrl + '?cityId=' + encodeURIComponent(id)).then(function (response) { if (!response.ok) throw new Error(); return response.json(); })
+            .then(function (data) {
+                var entries = data.places || [];
+                if (directoryMap) { directoryMap.clearLayers(); directoryMarkers.setView([Number(data.latitude), Number(data.longitude)], 12, { animate: true }); entries.forEach(function (item) { if (item.latitude == null || item.longitude == null) return; var marker = L.marker([Number(item.latitude), Number(item.longitude)]).bindPopup('<strong>' + esc(item.name) + '</strong><br>' + esc(item.category)); marker.addTo(directoryMap); }); if (directoryMap.getLayers().length) directoryMarkers.fitBounds(directoryMap.getBounds().pad(0.12), { maxZoom: 14 }); window.setTimeout(function () { directoryMarkers.invalidateSize(); }, 80); }
+                if (nearby) nearby.innerHTML = entries.length ? entries.map(function (item) { return placeCard(item, data.city); }).join('') : '<div class="col-12"><p class="ms-muted">No nearby mapped places were found.</p></div>';
+                if (places) places.innerHTML = entries.filter(function (item) { return item.kind === 'attraction'; }).map(function (item) { return placeCard(item, data.city); }).join('');
+                status.textContent = entries.length + ' nearby places found around ' + data.city + '.';
+            })
+            .catch(function () { status.textContent = 'Nearby place data is temporarily unavailable.'; });
+        fetch('/Explore/Weather?cityId=' + encodeURIComponent(id)).then(function (response) { if (!response.ok) throw new Error(); return response.json(); })
+            .then(function (result) {
+                if (!weather) return;
+                weather.innerHTML = '<div class="col-12"><article class="ms-card p-3"><div class="ms-eyebrow">Current weather · ' + esc(result.city) + '</div><div class="h3 mt-2">' + Number(result.temperatureC).toFixed(1) + '°C · ' + esc(result.condition) + '</div><p class="small ms-muted mb-0">Feels like ' + Number(result.feelsLikeC).toFixed(1) + '°C · Humidity ' + result.humidityPercent + '% · Wind ' + Number(result.windKmh).toFixed(1) + ' km/h</p></article></div>';
+            })
+            .catch(function () { if (weather) weather.innerHTML = '<div class="col-12"><p class="small ms-muted">Weather service temporarily unavailable.</p></div>'; });
     });
 })();

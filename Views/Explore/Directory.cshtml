@@ -1,133 +1,37 @@
-﻿@{
-    ViewData["Title"] = "Destinations";
+@{
+    ViewData["Title"] = "Explore destinations";
 }
-<link rel="stylesheet" href="~/css/musafir-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <div class="mz">
-    <div class="container mz-page-head">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><h1 class="h2 mb-0">Explore Pakistani Destinations</h1><a class="btn btn-mz-soft" href="@Url.Action("Stays", "Explore")"><i class="bi bi-building me-1"></i>Stays &amp; Operators</a></div>
-        <p class="text-mz-muted">Estimated PKR fares shown from your home city (Lahore). Add any destination as a stop or final point in your itinerary.</p>
-        <section class="mz-card p-3 mt-3" id="city-places" data-cities-url="@Url.Action("Cities", "Trips")" data-places-url="@Url.Action("Places", "Explore")">
-            <div class="row align-items-end g-3">
-                <div class="col-md-6"><label class="mz-label" for="places-city">Discover attractions and local services by city</label><select id="places-city" class="form-select"><option value="">Loading cities...</option></select></div>
-                <div class="col-md-6"><p id="places-status" class="small text-mz-muted mb-2" role="status">Choose a city to load its places.</p></div>
+    <section class="ms-page container-xl">
+        <div class="row align-items-end g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="ms-eyebrow">Explore Pakistan</div>
+                <h1 class="ms-display mt-2">Discover places for your next journey.</h1>
+                <p class="ms-muted mb-0">Browse database-backed Pakistani cities, community-mapped attractions and local stays.</p>
             </div>
-            <div class="row g-3 mt-1" id="places-results"></div>
-            <div class="row g-3 mt-3" id="destination-weather"></div>
-            <div class="mt-4"><h2 class="h5">Nearby places from OpenStreetMap</h2><p class="small text-mz-muted">Live community-mapped attractions and facilities around the selected city. Coverage varies by location.</p><div class="row g-3" id="nearby-results"></div></div>
+            <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a class="btn btn-mz" asp-controller="Explore" asp-action="Attractions">Explore attractions</a>
+                <a class="btn btn-mz-soft" asp-controller="Explore" asp-action="Stays">Find stays</a>
+                <a class="btn btn-mz-soft" asp-controller="Explore" asp-action="WeatherForecast">Check weather</a>
+            </div>
+        </div>
+        <section id="city-places" class="ms-card p-3 p-lg-4" data-cities-url="@Url.Action("Cities", "Trips")" data-nearby-url="@Url.Action("Nearby", "Explore")">
+            <div class="row g-3 align-items-end mb-3">
+                <div class="col-md-7"><h2 class="h4 mb-1">Explore around a city</h2><p class="small ms-muted mb-0">Choose a city to load nearby mapped places.</p></div>
+                <div class="col-md-5"><label class="form-label mz-label" for="places-city">Pakistani city</label><select class="form-select" id="places-city"><option value="">Loading cities…</option></select></div>
+            </div>
+            <p id="places-status" class="small ms-muted" role="status">Choose a city to begin.</p>
+            <div class="row g-3">
+                <div class="col-lg-7"><div id="nearby-results" class="row g-3"></div></div>
+                <div class="col-lg-5"><div id="directory-map" class="ms-map" aria-label="Map of nearby places"></div></div>
+            </div>
+            <div id="places-results" class="row g-3 mt-1"></div>
+            <div id="destination-weather" class="row g-3 mt-1"></div>
         </section>
-        <div class="row g-3 align-items-center">
-            <div class="col-lg-5">
-                <div class="input-group">
-                    <span class="input-group-text bg-white border-end-0 rounded-start-pill"><i class="bi bi-search"></i></span>
-                    <input id="dest-search" type="search" class="form-control border-start-0" placeholder="Search destinations" style="border-top-left-radius:0;border-bottom-left-radius:0" />
-                </div>
-            </div>
-            <div class="col-lg-7 d-flex flex-wrap gap-2" id="dest-filters">
-                <button type="button" class="mz-pill active" data-region="all">All Pakistan</button>
-                <button type="button" class="mz-pill" data-region="gb">Gilgit-Baltistan</button>
-                <button type="button" class="mz-pill" data-region="punjab">Punjab &amp; ICT</button>
-                <button type="button" class="mz-pill" data-region="kp">KP &amp; Swat</button>
-                <button type="button" class="mz-pill" data-region="sindh">Sindh &amp; Coast</button>
-            </div>
-        </div>
-    </div>
-    <div class="container pb-5">
-        <div class="row g-4" id="dest-grid">
-            <div class="col-md-6 col-lg-4 mz-dest" data-region="gb" data-name="hunza valley">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Hunza" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Attabad Lake in Hunza Valley" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h2 class="h5 mb-0">Hunza Valley</h2><small class="text-mz-muted">Gilgit-Baltistan &middot; Apr–Oct</small></div>
-                        </div>
-                        <p class="small text-mz-muted mt-3"><strong>Must-Visit:</strong> Baltit Fort, Attabad Lake, Passu Cones, Eagle's Nest.</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="mz-tag">Route available</span>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Hunza" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mz-dest" data-region="gb" data-name="skardu">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Skardu" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Shangrila Lake in Skardu" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h2 class="h5 mb-0">Skardu</h2><small class="text-mz-muted">Gilgit-Baltistan &middot; May–Sep</small></div>
-                        </div>
-                        <p class="small text-mz-muted mt-3"><strong>Must-Visit:</strong> Shangrila Resort, Deosai Plains, Upper Kachura, Katpana Desert.</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="mz-tag">Route available</span>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Skardu" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mz-dest" data-region="punjab" data-name="lahore">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Lahore" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Badshahi Mosque in Lahore" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h2 class="h5 mb-0">Lahore</h2><small class="text-mz-muted">Punjab &middot; Oct–Mar</small></div>
-                        </div>
-                        <p class="small text-mz-muted mt-3"><strong>Must-Visit:</strong> Badshahi Mosque, Lahore Fort, Shalimar Gardens, Walled City.</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="mz-tag">Home Hub</span>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Islamabad", dest = "Lahore" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mz-dest" data-region="punjab" data-name="islamabad">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Islamabad" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Faisal Mosque and Margalla Hills" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h2 class="h5 mb-0">Islamabad</h2><small class="text-mz-muted">Federal Capital &middot; Year-Round</small></div>
-                        </div>
-                        <p class="small text-mz-muted mt-3"><strong>Must-Visit:</strong> Faisal Mosque, Daman-e-Koh, Rawal Lake, Lok Virsa.</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="mz-tag">Route available</span>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Islamabad" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mz-dest" data-region="kp" data-name="swat valley">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Swat" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Swat Valley mountains" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h2 class="h5 mb-0">Swat Valley</h2><small class="text-mz-muted">Khyber Pakhtunkhwa &middot; Mar–Oct</small></div>
-                        </div>
-                        <p class="small text-mz-muted mt-3"><strong>Must-Visit:</strong> Malam Jabba, Kalam Valley, Mahodand Lake, Mingora Bazaar.</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="mz-tag">Route available</span>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Swat" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-md-6 col-lg-4 mz-dest" data-region="sindh" data-name="karachi">
-                <article class="mz-card">
-                    <img class="mz-card-img" data-place="Karachi" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Karachi highway and coastal route" loading="lazy" />
-                    <div class="p-3">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div><h2 class="h5 mb-0">Karachi</h2><small class="text-mz-muted">Sindh &middot; Nov–Feb</small></div>
-                        </div>
-                        <p class="small text-mz-muted mt-3"><strong>Must-Visit:</strong> Clifton Beach, Mazar-e-Quaid, Mohatta Palace, Hawksbay.</p>
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="mz-tag">Route available</span>
-                            <a class="btn btn-mz-soft btn-sm" href="@Url.Action("Plan", "Trips", new { origin = "Lahore", dest = "Karachi" })">Plan Route</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-        <p id="dest-empty" class="text-mz-muted mt-4 d-none">No destinations match your search.</p>
-    </div>
+    </section>
 </div>
-
 @section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="~/js/musafir-directory.js" asp-append-version="true"></script>
 }
