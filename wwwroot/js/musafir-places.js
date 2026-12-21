@@ -16,6 +16,11 @@
     var activeFilter = 'all';
     var cityCenter = [30.3753, 69.3451];
     var fallbackImage = '/images/place-fallback.svg';
+    // The city picked anywhere (home, Plan, Hotels, Explore, Weather) is remembered here and shared between pages.
+    var CITY_KEY = 'musafir:city';
+    function savedCity() { try { return localStorage.getItem(CITY_KEY) || ''; } catch (_) { return ''; } }
+    function saveCity(name) { try { if (name) localStorage.setItem(CITY_KEY, String(name).split(' \u00b7 ')[0].trim()); } catch (_) { /* optional */ } }
+    function urlCity() { return new URLSearchParams(location.search).get('city') || ''; }
 
     function esc(value) {
         return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -37,15 +42,15 @@
         markers.clearLayers();
         var visible = entries.filter(function (item) { return activeFilter === 'all' || item.kind === activeFilter; });
         list.innerHTML = visible.length ? visible.map(function (item, index) {
-            var image = item.imageUrl || fallbackImage;
             var hasCoordinates = item.latitude != null && item.longitude != null && Number.isFinite(Number(item.latitude)) && Number.isFinite(Number(item.longitude));
             return '<div class="col-12"><article class="ms-card ms-interactive h-100" data-place-index="' + index + '" tabindex="' + (hasCoordinates ? '0' : '-1') + '" aria-label="' + esc(item.name) + (hasCoordinates ? ', show on map' : '') + '">' +
-                '<div class="row g-0"><div class="col-4"><img class="ms-photo h-100" style="min-height:132px" src="' + esc(image) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fallbackImage + '\';"></div>' +
+                '<div class="row g-0"><div class="col-4"><img class="ms-photo h-100" style="min-height:132px" src="' + fallbackImage + '" data-place="' + esc(item.name + ' ' + (item.city || '')) + '" referrerpolicy="no-referrer" alt="' + esc(item.name) + '" loading="lazy"></div>' +
                 '<div class="col-8"><div class="ms-card-body"><div class="ms-eyebrow">' + esc(item.category) + '</div><h2 class="h6 mt-1 mb-2">' + esc(item.name) + '</h2>' +
                 '<p class="small ms-muted mb-2">' + esc(item.description || item.source || 'Mapped place in ' + (item.city || 'Pakistan')) + '</p>' +
                 (hasCoordinates ? '<span class="small text-mz-primary"><i class="bi bi-geo-alt me-1"></i>View location on map</span>' : '<span class="small ms-muted">Listed in the Musafir city directory</span>') +
                 '</div></div></div></article></div>';
         }).join('') : '<div class="col-12"><div class="ms-card p-4 ms-muted">No matching places were found for this city and category.</div></div>';
+        if (window.MusafirImages) window.MusafirImages.hydrate(list);
 
         visible.forEach(function (item) {
             item.marker = null;
@@ -99,9 +104,10 @@
             citySelect.innerHTML = '<option value="">Select a city</option>' + cities.map(function (city) {
                 return '<option value="' + Number(city.id) + '">' + esc(city.name) + ' · ' + esc(city.province) + '</option>';
             }).join('');
-            citySelect.addEventListener('change', function () { loadCity(citySelect.value); });
-            var preferred = cities.find(function (city) { return city.name.toLowerCase() === 'skardu'; }) || cities[0];
-            if (preferred) { citySelect.value = String(preferred.id); loadCity(preferred.id); }
+            citySelect.addEventListener('change', function () { saveCity(citySelect.options[citySelect.selectedIndex].text); loadCity(citySelect.value); });
+            var wanted = (urlCity() || savedCity() || 'skardu').toLowerCase();
+            var preferred = cities.find(function (city) { return city.name.toLowerCase() === wanted; }) || cities.find(function (city) { return city.name.toLowerCase() === 'skardu'; }) || cities[0];
+            if (preferred) { citySelect.value = String(preferred.id); saveCity(preferred.name); loadCity(preferred.id); }
         })
         .catch(function () {
             citySelect.innerHTML = '<option value="">Cities unavailable</option>';

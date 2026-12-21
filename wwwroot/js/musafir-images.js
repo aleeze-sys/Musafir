@@ -1,7 +1,7 @@
-﻿// Hydrates destination and landmark images from the cached Wikipedia REST endpoint.
+﻿// Hydrates destination and landmark images from the cached Wikipedia/Wikimedia Commons search endpoint.
 (function (w) {
     'use strict';
-    var KEY = 'musafir-image:v4:';
+    var KEY = 'musafir-image:v6:';
     var FALLBACK = '/images/place-fallback.svg';
 
     function escapeKey(value) { return String(value || '').trim().toLocaleLowerCase(); }
@@ -14,6 +14,8 @@
         if (!result || !result.url || result.fallback) { fallback(img); return; }
         img.onerror = function () { fallback(img); };
         img.onload = function () { img.dataset.imageState = 'loaded'; };
+        // No Referer header, so Wikimedia's hotlink protection does not block localhost.
+        img.referrerPolicy = 'no-referrer';
         img.src = result.url;
         if (result.source) {
             img.dataset.source = result.source;

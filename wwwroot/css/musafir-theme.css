@@ -7,9 +7,9 @@
     --musafir-pine: #1A6A55;
     --musafir-ink: #1C1C1A;
     --musafir-muted: #59413D;
-    --musafir-paper: #FCF9F6;
+    --musafir-paper: #F1F1F5;
     --musafir-white: #FFFFFF;
-    --musafir-surface-low: #F6F3F0;
+    --musafir-surface-low: #F7F7FA;
     --musafir-surface-high: #EAE8E5;
     --musafir-line: #E0BFB9;
     --musafir-warning: #A15C07;
@@ -23,15 +23,15 @@
     --c-body: #59413D;
     --c-accent: #1A6A55;
     --c-surface: #FFFFFF;
-    --c-page: #FCF9F6;
+    --c-page: #F1F1F5;
     --c-border: #E0BFB9;
     --c-shadow: var(--musafir-shadow);
     --c-radius: 12px;
     --ink: #1C1C1A;
     --green: #1A6A55;
     --green-dark: #13513F;
-    --cream: #FCF9F6;
-    --sand: #F6F3F0;
+    --cream: #F1F1F5;
+    --sand: #F7F7FA;
     --clay: #962313;
     --muted: #59413D;
     --line: #E0BFB9;
@@ -53,7 +53,7 @@ button { cursor: pointer; }
 .brand:hover { color: var(--musafir-ink); }
 .brand-mark { display: inline-grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: var(--musafir-terracotta); color: #fff; font-size: 1.05rem; font-weight: 800; }
 .brand-period { color: var(--musafir-terracotta); }
-.site-nav { position: sticky; top: 0; z-index: 1030; min-height: 64px; border-bottom: 1px solid var(--musafir-line); background: rgba(252,249,246,.96); backdrop-filter: blur(12px); }
+.site-nav { position: sticky; top: 0; z-index: 1030; min-height: 64px; border-bottom: 1px solid var(--musafir-line); background: rgba(241,241,245,.96); backdrop-filter: blur(12px); }
 .site-nav .container { min-height: 64px; }
 .site-nav .nav-link { border-radius: 9999px; color: var(--musafir-muted); font-size: .86rem; font-weight: 600; padding: .55rem .8rem; }
 .site-nav .nav-link:hover, .site-nav .nav-link.active { color: var(--musafir-terracotta); background: var(--musafir-surface-low); }
@@ -87,7 +87,7 @@ button { cursor: pointer; }
 @media (max-width: 767.98px) { .ms-page { width: min(100% - 28px, 1440px); padding-top: 28px; } .ms-map { min-height: 360px; } }
 
 /* Stitch screen composition */
-.ms-home-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--musafir-line); background: linear-gradient(110deg, rgba(252,249,246,.98) 0%, rgba(252,249,246,.94) 52%, rgba(246,243,240,.88) 100%), url('/images/hero.jpg') center/cover; }
+.ms-home-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--musafir-line); background: linear-gradient(110deg, rgba(241,241,245,.98) 0%, rgba(241,241,245,.94) 52%, rgba(246,243,240,.88) 100%), url('/images/hero.jpg') center/cover; }
 .ms-home-hero .container { position: relative; z-index: 1; }
 .ms-home-planner-card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--musafir-line); border-radius: 16px; background: rgba(255,255,255,.96); box-shadow: var(--musafir-shadow); }
 .ms-home-proof { display: flex; align-items: center; gap: 9px; color: var(--musafir-pine); font-size: .85rem; font-weight: 600; }
@@ -108,9 +108,10 @@ button { cursor: pointer; }
 @media (max-width: 767.98px) { .ms-auth-layout { grid-template-columns: 1fr; } .ms-auth-art { display: none; } }
 
 /* left tab rail */
-.app-rail { position: fixed; inset: 0 auto 0 0; width: 76px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; overflow-y: auto; background: #fff; border-right: 1px solid var(--musafir-line); }
-.app-rail a, .app-rail button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; font-size: 11px; color: var(--musafir-muted); text-decoration: none; }
-.app-rail a.on { color: var(--musafir-primary); font-weight: 700; }
+.app-rail { position: fixed; inset: 0 auto 0 0; width: 76px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0; overflow-y: auto; background: #fff; border-right: 1px solid #E8E8E8; }
+.app-rail a, .app-rail button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; border-radius: 12px; border: 0; background: none; font-size: 11px; color: var(--musafir-muted); text-decoration: none; }
+.app-rail a:hover, .app-rail button:hover { background: var(--musafir-paper); }
+.app-rail a.on { color: var(--musafir-primary); font-weight: 700; background: #E8E8E8; }
 .app-main { margin-left: 76px; min-height: 100vh; }
 /* route results: top search bar, 460px panel, map */
 .plan-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--musafir-line); }

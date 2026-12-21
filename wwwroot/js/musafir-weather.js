@@ -7,6 +7,11 @@
     var status = document.getElementById('weather-status');
     var content = document.getElementById('weather-content');
     var selectedCityId = null;
+    // The city picked anywhere (home, Plan, Hotels, Explore, Weather) is remembered here and shared between pages.
+    var CITY_KEY = 'musafir:city';
+    function savedCity() { try { return localStorage.getItem(CITY_KEY) || ''; } catch (_) { return ''; } }
+    function saveCity(name) { try { if (name) localStorage.setItem(CITY_KEY, String(name).split(' \u00b7 ')[0].trim()); } catch (_) { /* optional */ } }
+    function urlCity() { return new URLSearchParams(location.search).get('city') || ''; }
     var cityByName = new Map();
     var cityMarkers = new Map();
     var weatherMap = window.L ? L.map('weather-map').setView([30.3753, 69.3451], 5) : null;
@@ -23,6 +28,7 @@
     function chooseCity(city) {
         if (!city) return;
         selectedCityId = Number(city.id);
+        saveCity(city.name);
         citySelect.value = String(city.id);
         var marker = cityMarkers.get(Number(city.id));
         if (marker && weatherMap) { weatherMap.setView(marker.getLatLng(), 9); marker.openPopup(); }
@@ -100,7 +106,8 @@
                 var city = cities.find(function (item) { return Number(item.id) === Number(button.dataset.weatherCity); });
                 chooseCity(city);
             });
-            var preferred = cities.find(function (city) { return city.name.toLowerCase() === 'lahore'; }) || cities[0];
+            var wanted = (urlCity() || savedCity() || 'lahore').toLowerCase();
+            var preferred = cities.find(function (city) { return city.name.toLowerCase() === wanted; }) || cities.find(function (city) { return city.name.toLowerCase() === 'lahore'; }) || cities[0];
             if (preferred) chooseCity(preferred);
         })
         .catch(function (error) { status.textContent = error.message || 'Cities could not be loaded.'; citySelect.innerHTML = '<option value="">Cities unavailable</option>'; });

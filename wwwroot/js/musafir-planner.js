@@ -126,6 +126,16 @@
         };
     }
 
+    // Remember the chosen From/To so the Hotels, Explore, Weather and Directory pages open on the same city.
+    function cityName(select) { return $(select).find('option:selected').text().split(' \u00b7 ')[0].trim(); }
+    function rememberCities() {
+        try {
+            if ($destination.val()) localStorage.setItem('musafir:city', cityName($destination));
+            if ($origin.val()) localStorage.setItem('musafir:origin', cityName($origin));
+        } catch (_) { /* optional */ }
+    }
+    $origin.add($destination).on('change', rememberCities);
+    $('#swap-trip-cities').on('click', rememberCities);
     $('#add-trip-stop').on('click', () => addStop());
     $('#swap-trip-cities').on('click', function () {
         const currentOrigin = $origin.val();
@@ -168,10 +178,12 @@
             cityIndex = MusafirRoutes.cityIndex(cities);
             const findCityId = name => cities.find(c => c.name.toLowerCase() === String(name || '').toLowerCase())?.id;
             const query = new URLSearchParams(window.location.search);
-            const originId = findCityId(query.get('origin')) || findCityId('Lahore');
-            const destinationId = findCityId(query.get('dest')) || findCityId('Skardu');
+            const remembered = key => { try { return localStorage.getItem(key) || ''; } catch (_) { return ''; } };
+            const originId = findCityId(query.get('origin')) || findCityId(remembered('musafir:origin')) || findCityId('Lahore');
+            const destinationId = findCityId(query.get('dest')) || findCityId(remembered('musafir:city')) || findCityId('Skardu');
             $origin.html(optionList()).val(String(originId || ''));
             $destination.html(optionList()).val(String(destinationId || ''));
+            rememberCities();
             query.getAll('stops').slice(0, 3).forEach(name => { const id = findCityId(name); if (id) addStop(id); });
             $find.prop('disabled', false);
             message('Choose your route, then press Find best routes.', false);
