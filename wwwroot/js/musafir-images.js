@@ -1,7 +1,7 @@
-// Hydrates destination and landmark images from the cached Wikipedia REST endpoint.
+﻿// Hydrates destination and landmark images from the cached Wikipedia REST endpoint.
 (function (w) {
     'use strict';
-    var KEY = 'musafir-image:v3:';
+    var KEY = 'musafir-image:v4:';
     var FALLBACK = '/images/place-fallback.svg';
 
     function escapeKey(value) { return String(value || '').trim().toLocaleLowerCase(); }
@@ -17,7 +17,7 @@
         img.src = result.url;
         if (result.source) {
             img.dataset.source = result.source;
-            img.title = 'Photo source: Wikipedia / Wikimedia Commons';
+            img.title = 'Photo source: ' + result.source;
         }
     }
     function hydrate(scope) {
@@ -38,7 +38,7 @@
                 if (!response.ok) throw new Error('Wikipedia image lookup failed');
                 return response.json();
             }).then(function (result) {
-                try { sessionStorage.setItem(cacheKey, JSON.stringify(result)); } catch (_) { /* Optional browser cache. */ }
+                if (result && result.url && !result.fallback) try { sessionStorage.setItem(cacheKey, JSON.stringify(result)); } catch (_) { /* Optional browser cache. */ }
                 apply(img, result);
             }).catch(function () { fallback(img); });
         });

@@ -40,7 +40,7 @@
             const stops = (trip.stops || []).map(stop => stop.cityName).join(' \u2192 ');
             const route = [trip.originName, stops, trip.destinationName].filter(Boolean).join(' \u2192 ');
             const date = trip.travelDate ? new Date(trip.travelDate).toLocaleDateString() : 'Date not set';
-            return `<div class="col-md-6"><article class="mz-card p-4 h-100 d-flex flex-column"><span class="mz-tag">Trip #${trip.id} \u00b7 ${trip.travellers} traveller(s)</span><h2 class="h5 mt-3">${esc(route)}</h2><p class="small text-mz-muted">${date}</p><button type="button" class="btn btn-mz-soft mt-auto align-self-start compare-saved-trip" data-trip-id="${trip.id}">See routes \u2192</button></article></div>`;
+            return `<div class="col-md-6"><article class="mz-card p-4 h-100 d-flex flex-column"><span class="mz-tag">Trip #${trip.id} \u00b7 ${trip.travellers} traveller(s)</span><h2 class="h5 mt-3">${esc(route)}</h2><p class="small text-mz-muted">${date}</p><button type="button" class="btn btn-mz-soft mt-auto align-self-start compare-saved-trip" data-trip-id="${trip.id}">See routes \u2192</button><button type="button" class="btn btn-link text-danger align-self-start px-0 delete-saved-trip" data-trip-id="${trip.id}">Delete trip</button></article></div>`;
         }).join(''));
         const lastTripId = Number(root.data('last-trip-id'));
         if (lastTripId > 0) {
@@ -49,6 +49,13 @@
         }
     }).fail(function () {
         $list.html('<div class="col-12"><p class="text-danger">Your saved trips could not be loaded. Please refresh the page.</p></div>');
+    });
+
+    $list.on('click', '.delete-saved-trip', function () {
+        if (!window.confirm('Delete this saved trip?')) return;
+        $.post(root.data('delete-url'), { tripId: this.dataset.tripId, __RequestVerificationToken: token })
+            .done(function () { window.location.reload(); })
+            .fail(function () { $status.text('Could not delete this trip. Please try again.'); });
     });
 
     $list.on('click', '.compare-saved-trip', function () {

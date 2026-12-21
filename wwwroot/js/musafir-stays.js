@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     'use strict';
     var root = document.getElementById('stays-screen');
     if (!root || !window.L) return;
@@ -92,7 +92,8 @@
                 return '<option value="' + Number(city.id) + '">' + esc(city.name) + ' · ' + esc(city.province) + '</option>';
             }).join('');
             citySelect.addEventListener('change', function () { load(citySelect.value); });
-            var preferred = cities.find(function (city) { return city.name.toLowerCase() === 'skardu'; }) || cities[0];
+            var wanted = (new URLSearchParams(location.search).get('city') || 'skardu').toLowerCase();
+            var preferred = cities.find(function (city) { return city.name.toLowerCase() === wanted; }) || cities[0];
             if (preferred) { citySelect.value = String(preferred.id); load(preferred.id); }
         })
         .catch(function () {

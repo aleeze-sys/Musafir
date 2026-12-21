@@ -1,15 +1,386 @@
-﻿@{
-    var isAuth = User.Identity?.IsAuthenticated == true;
-    ViewData["Title"] = isAuth ? "Your Musafir workspace" : "Discover how to get anywhere in Pakistan";
-}
-@if (isAuth)
-{
-    <partial name="_HomeAuth" />
-}
-else
-{
-    <partial name="_HomeGuest" />
-}
-@section Scripts {
-    <script src="~/js/musafir-planner.js" asp-append-version="true"></script>
-}
+﻿@{ Layout = null; }
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musafir — Discover how to get anywhere in Pakistan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @@type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1A6A55',
+        'on-success': '#FFFFFF',
+        'warning': '#A15C07',
+        'on-warning': '#FFFFFF',
+        'brand-terracotta': '#B83B28',
+        'brand-pine': '#1F6E58',
+        'light-primary': '#962313',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B83B28',
+        'light-on-primary-container': '#FFDFD9',
+        'light-secondary': '#1A6A55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A6F2D6',
+        'light-on-secondary-container': '#00382A',
+        'light-tertiary': '#005572',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006F93',
+        'light-on-tertiary-container': '#C9EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F6',
+        'light-on-background': '#1C1C1A',
+        'light-surface': '#FCF9F6',
+        'light-surface-dim': '#DCDAD7',
+        'light-surface-bright': '#FCF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F0',
+        'light-surface-container': '#F0EDEA',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E5E2DF',
+        'light-on-surface': '#1C1C1A',
+        'light-surface-variant': '#FEDBD5',
+        'light-on-surface-variant': '#59413D',
+        'light-outline': '#8C716C',
+        'light-outline-variant': '#E0BFB9',
+        'light-inverse-surface': '#31302F',
+        'light-inverse-on-surface': '#F3F0ED',
+        'light-inverse-primary': '#FFB4A6',
+        'dark-primary': '#FFB4A6',
+        'dark-on-primary': '#670600',
+        'dark-primary-container': '#B83B28',
+        'dark-on-primary-container': '#FFDFD9',
+        'dark-secondary': '#8AD5BA',
+        'dark-on-secondary': '#00382A',
+        'dark-secondary-container': '#025E49',
+        'dark-on-secondary-container': '#8AD5BA',
+        'dark-tertiary': '#82D0F8',
+        'dark-on-tertiary': '#003548',
+        'dark-tertiary-container': '#006F93',
+        'dark-on-tertiary-container': '#C9EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131312',
+        'dark-on-background': '#E5E2DF',
+        'dark-surface': '#131312',
+        'dark-surface-dim': '#131312',
+        'dark-surface-bright': '#393937',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1C1C1A',
+        'dark-surface-container': '#20201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#353533',
+        'dark-on-surface': '#E5E2DF',
+        'dark-surface-variant': '#59413D',
+        'dark-on-surface-variant': '#E0BFB9',
+        'dark-outline': '#A88A85',
+        'dark-outline-variant': '#59413D',
+        'dark-inverse-surface': '#E5E2DF',
+        'dark-inverse-on-surface': '#31302F',
+        'dark-inverse-primary': '#AC3321',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'editorial': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'editorial-italic': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @@keyframes rollDestinations {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    .rolling-track {
+      animation: rollDestinations 28s linear 1s infinite;
+    }
+    .rolling-track:hover {
+      animation-play-state: paused;
+    }
+    @@media (prefers-reduced-motion: reduce) {
+      .rolling-track {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[884px] flex bg-light-surface">
+
+    <!-- Left Main Hero & Search Workspace (~64%) -->
+    <div class="flex-1 flex flex-col px-gutter-xl py-gutter-lg max-w-4xl gap-section">
+
+      <!-- Top Header (Logo only, matching Rome2Rio Home) -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <a href="~/" class="flex items-center gap-gutter-sm shrink-0" aria-label="Musafir Home">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="14.5" stroke="#962313" stroke-width="1.5"></circle>
+            <path d="M16 5L19.5 13.5L27 16L19.5 18.5L16 27L12.5 18.5L5 16L12.5 13.5L16 5Z" fill="#962313"></path>
+            <circle cx="16" cy="16" r="2.2" fill="#FCF9F6"></circle>
+          </svg>
+          <div class="flex items-baseline gap-0.5">
+            <span class="font-headline text-headline-lg text-light-on-surface tracking-tight" data-design-text-token="headline-lg">musafir</span>
+            <span class="font-headline text-headline-lg text-light-primary" aria-hidden="true">.</span>
+          </div>
+        </a>
+      </header>
+
+      <!-- Centered Hero & Rome2Rio-inspired Search Pill -->
+      <main class="pt-gutter-xl flex flex-col gap-gutter-lg max-w-3xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Discover how to get anywhere in <span class="font-editorial italic text-light-primary font-normal">Pakistan</span>
+          </h1>
+          <p class="font-headline text-headline-md text-light-on-surface-variant text-pretty" data-design-text-token="headline-md">
+            By bus, train, flight — or a smart mix of both
+          </p>
+        </div>
+
+        <!-- Elevated Pill Search Bar -->
+        <form id="home-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" action="~/Trips/Plan" method="get" id="home-search" class="flex items-center gap-gutter-sm pl-gutter-lg pr-2 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-md justify-between">
+          <div class="flex items-center gap-gutter-md flex-1 min-w-0">
+            <div class="flex flex-col flex-1 min-w-0">
+              <label for="home-from" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">From</label>
+              <input id="home-from" name="origin" list="home-cities" autocomplete="off" required type="text" value="Lahore · Punjab" placeholder="City or terminal" class="border-0 bg-transparent p-0 font-title text-title-md text-light-on-surface focus:ring-0 truncate">
+            </div>
+
+            <button id="swap-cities-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Swap origin and destination" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+            </button>
+
+            <div class="flex flex-col flex-1 min-w-0">
+              <label for="home-to" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">To</label>
+              <input id="home-to" name="dest" list="home-cities" autocomplete="off" required type="text" value="Skardu · Gilgit-Baltistan" placeholder="Where to?" class="border-0 bg-transparent p-0 font-title text-title-md text-light-on-surface focus:ring-0 truncate">
+            </div>
+          </div>
+
+          <button type="submit"  data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Search</span>
+          </button>
+        </form>
+
+        <!-- Quick Route Suggestion Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="~/Trips/Plan?origin=Lahore&dest=Skardu" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">search</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lahore → Skardu</span>
+          </a>
+
+          <a href="~/Trips/Plan?origin=Lahore&dest=Hunza" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">search</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Lahore → Hunza</span>
+          </a>
+
+          <a href="~/Trips/Plan?origin=Islamabad&dest=Swat" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">search</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Islamabad → Swat</span>
+          </a>
+        </div>
+
+        <!-- Grounded Musafir Coverage Note -->
+        <div class="flex items-center gap-gutter-sm text-light-on-surface-variant pt-1">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">check</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">
+            Only real Pakistan bus, train, and flight schedules — with smart mixed-leg routing.
+          </span>
+        </div>
+      </main>
+    </div>
+
+    <!-- Right Rolling Destinations Column (~36%) -->
+    <aside aria-label="Rolling Pakistan destinations" class="w-[420px] shrink-0 p-gutter-md overflow-hidden relative max-h-[884px]">
+      <div class="rolling-track flex flex-col gap-gutter-md">
+
+        <!-- Set 1 -->
+        <a href="~/Trips/Plan?origin=Lahore&dest=Hunza" class="relative block h-60 rounded-lg overflow-hidden border border-light-outline-variant shadow-sm group shrink-0">
+          <img src="~/images/hunza.jpg" alt="Hunza Valley in Gilgit-Baltistan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Hunza Valley</h2>
+              <p class="font-body text-body-sm text-light-inverse-on-surface/90" data-design-text-token="body-sm">Gilgit-Baltistan · From Lahore</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">12h mix</span>
+          </div>
+        </a>
+
+        <a href="~/Trips/Plan" class="relative block h-60 rounded-lg overflow-hidden border border-light-outline-variant shadow-sm group shrink-0">
+          <img src="~/images/fairy-meadows.jpg" alt="Fairy Meadows and Nanga Parbat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Fairy Meadows</h2>
+              <p class="font-body text-body-sm text-light-inverse-on-surface/90" data-design-text-token="body-sm">Nanga Parbat Base · Diamer</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">10h bus+jeep</span>
+          </div>
+        </a>
+
+        <a href="~/Trips/Plan?origin=Lahore&dest=Swat" class="relative block h-60 rounded-lg overflow-hidden border border-light-outline-variant shadow-sm group shrink-0">
+          <img src="~/images/swat.jpg" alt="Kalam river in Swat Valley" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Kalam, Swat</h2>
+              <p class="font-body text-body-sm text-light-inverse-on-surface/90" data-design-text-token="body-sm">Khyber Pakhtunkhwa</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">6h coach</span>
+          </div>
+        </a>
+
+        <!-- Set 2 (Seamless rolling loop duplicate) -->
+        <a href="~/Trips/Plan?origin=Lahore&dest=Hunza" aria-hidden="true" tabindex="-1" class="relative block h-60 rounded-lg overflow-hidden border border-light-outline-variant shadow-sm group shrink-0">
+          <img src="~/images/hunza.jpg" alt class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between">
+            <div>
+              <span class="font-headline text-headline-md text-light-inverse-on-surface block">Hunza Valley</span>
+              <span class="font-body text-body-sm text-light-inverse-on-surface/90 block">Gilgit-Baltistan · From Lahore</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">12h mix</span>
+          </div>
+        </a>
+
+        <a href="~/Trips/Plan" aria-hidden="true" tabindex="-1" class="relative block h-60 rounded-lg overflow-hidden border border-light-outline-variant shadow-sm group shrink-0">
+          <img src="~/images/fairy-meadows.jpg" alt class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between">
+            <div>
+              <span class="font-headline text-headline-md text-light-inverse-on-surface block">Fairy Meadows</span>
+              <span class="font-body text-body-sm text-light-inverse-on-surface/90 block">Nanga Parbat Base · Diamer</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">10h bus+jeep</span>
+          </div>
+        </a>
+
+        <a href="~/Trips/Plan?origin=Lahore&dest=Swat" aria-hidden="true" tabindex="-1" class="relative block h-60 rounded-lg overflow-hidden border border-light-outline-variant shadow-sm group shrink-0">
+          <img src="~/images/swat.jpg" alt class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-end justify-between">
+            <div>
+              <span class="font-headline text-headline-md text-light-inverse-on-surface block">Kalam, Swat</span>
+              <span class="font-body text-body-sm text-light-inverse-on-surface/90 block">Khyber Pakhtunkhwa</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums">6h coach</span>
+          </div>
+        </a>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var swapBtn = document.getElementById('swap-cities-btn');
+      var fromInput = document.getElementById('home-from');
+      var toInput = document.getElementById('home-to');
+      if (swapBtn && fromInput && toInput) {
+        swapBtn.addEventListener('click', function () {
+          var tmp = fromInput.value;
+          fromInput.value = toInput.value;
+          toInput.value = tmp;
+        });
+      }
+    })();
+  </script>
+
+
+<datalist id="home-cities"></datalist>
+<script>
+(async () => {
+  const form = document.getElementById('home-search');
+  const inputs = [document.getElementById('home-from'), document.getElementById('home-to')];
+  let names = [];
+  try {
+    const cities = await (await fetch('@Url.Action("Cities", "Trips")')).json();
+    names = cities.map(c => c.name);
+    document.getElementById('home-cities').append(...names.map(n => new Option(n, n)));
+  } catch { }
+  inputs.forEach(i => i.addEventListener('input', () => i.setCustomValidity('')));
+  form.addEventListener('submit', e => {
+    inputs.forEach(i => {
+      const typed = i.value.split(' · ')[0].trim();
+      const match = names.find(n => n.toLowerCase() === typed.toLowerCase());
+      i.value = match || typed;
+      i.setCustomValidity(names.length && !match ? 'Choose a city from the list' : '');
+    });
+    if (!form.reportValidity()) e.preventDefault();
+  });
+})();
+</script>
+</body></html>

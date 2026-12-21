@@ -8,11 +8,12 @@
     <section class="container mz-page-head">
         <div class="ms-eyebrow">Your itineraries</div>
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
-            <div><h1 class="ms-display mt-2">Your trips, <span class="musafir-editorial">ready when you are.</span></h1><p class="text-mz-muted mb-0">Open a saved journey to refresh its route options and compare each travel leg.</p></div>
+            <div><h1 class="ms-display mt-2">Saved trips</h1><p class="text-mz-muted mb-0">Open a saved journey to refresh its route options and compare each travel leg.</p></div>
             <a class="btn btn-mz" asp-controller="Trips" asp-action="Plan"><i class="bi bi-plus-lg me-1"></i>New trip</a>
         </div>
     </section>
     <section class="container pb-5" id="saved-trip-comparison"
+             data-delete-url="@Url.Action("Delete", "Trips")"
              data-mine-url="@Url.Action("Mine", "Trips")"
              data-cities-url="@Url.Action("Cities", "Trips")"
              data-fares-url="@Url.Action("CompareFares", "Trips")"

@@ -1,2 +1,12 @@
 ﻿@model string
-<span class="nav-link">Salam, <strong>@Model</strong></span>
+<details class="profile-menu">
+    <summary aria-label="Account: @Model" title="@Model">@(Model.Trim().Length > 0 ? Model.Trim().Substring(0, 1).ToUpper() : "M")</summary>
+    <div>
+        <strong>@Model</strong>
+        <small>@User.Identity?.Name</small>
+        <a asp-area="" asp-controller="Trips" asp-action="Compare"><span class="material-symbols-outlined">luggage</span>Saved trips</a>
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+            <button type="submit"><span class="material-symbols-outlined">logout</span>Sign out</button>
+        </form>
+    </div>
+</details>

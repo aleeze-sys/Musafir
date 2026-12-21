@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace musafir.Services;
@@ -42,12 +42,14 @@ public sealed class DestinationImageService
         ["Dera Ghazi Khan"] = "Dera Ghazi Khan"
     };
 
+    private static readonly SemaphoreSlim Gate = new(1, 1); // one Wikipedia request at a time
+    private readonly string _contact;
     private readonly IHttpClientFactory _clients;
     private readonly IMemoryCache _cache;
     private readonly ILogger<DestinationImageService> _log;
 
-    public DestinationImageService(IHttpClientFactory clients, IMemoryCache cache, ILogger<DestinationImageService> log)
-    { _clients = clients; _cache = cache; _log = log; }
+    public DestinationImageService(IHttpClientFactory clients, IMemoryCache cache, ILogger<DestinationImageService> log, IConfiguration config)
+    { _clients = clients; _cache = cache; _log = log; _contact = config["Wikipedia:Contact"] ?? "no-contact-set"; }
 
     public async Task<DestinationImage?> GetAsync(string name, CancellationToken ct = default)
     {
@@ -64,10 +66,23 @@ public sealed class DestinationImageService
             client.Timeout = TimeSpan.FromSeconds(8);
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             // Wikimedia asks every client to identify itself.
-            req.Headers.UserAgent.ParseAdd("MusafirPakistanTripPlanner/1.0 (Pakistan travel planning application)");
+            req.Headers.TryAddWithoutValidation("User-Agent", $"MusafirPakistanTripPlanner/1.0 ({_contact})");
             req.Headers.Accept.ParseAdd("application/json");
-            using var res = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-            if (!res.IsSuccessStatusCode) { _cache.Set(key, new ImageCacheEntry(null), TimeSpan.FromHours(1)); return null; }
+            HttpResponseMessage sent;
+            await Gate.WaitAsync(ct);
+            try
+            {
+                sent = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+                await Task.Delay(300, ct);
+            }
+            finally { Gate.Release(); }
+            using var res = sent;
+            if (!res.IsSuccessStatusCode)
+            {
+                _log.LogWarning("Wikipedia image lookup failed for {Name}: HTTP {Status}", name, (int)res.StatusCode);
+                _cache.Set(key, new ImageCacheEntry(null), TimeSpan.FromMinutes(1));
+                return null;
+            }
             using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync(ct));
             var root = doc.RootElement;
             string? src = null;

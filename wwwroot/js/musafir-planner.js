@@ -152,7 +152,7 @@
                 document.getElementById('trip-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
             })
             .fail(function (xhr) { message(xhr.responseJSON?.message || 'We could not search this route. Please try again.', true); })
-            .always(function () { $find.prop('disabled', false).text('Find best routes'); });
+            .always(function () { $find.prop('disabled', false).text('Find routes'); });
     });
 
     $save.on('click', function () {
@@ -176,7 +176,7 @@
             $find.prop('disabled', false);
             message('Choose your route, then press Find best routes.', false);
             // Arriving from the home page with a route chosen: search straight away.
-            if (query.get('origin') && query.get('dest')) $find.trigger('click');
+            $find.trigger('click'); // show routes and map straight away, as in the design
         })
         .fail(function () { message('Could not load cities. Check that the database is running and refresh the page.', true); });
 })(jQuery);

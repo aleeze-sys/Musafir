@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model musafir.Areas.Identity.Pages.Account.LoginModel
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @{
@@ -19,7 +19,7 @@
     <main class="ms-auth-shell">
         <div class="ms-auth-layout">
             <aside class="ms-auth-art">
-                <a class="brand d-inline-flex align-items-center gap-2 text-decoration-none" asp-area="" asp-controller="Home" asp-action="Index"><span class="brand-mark">M</span><span>musafir<span class="brand-period">.</span></span></a>
+                <a class="brand d-inline-flex align-items-center gap-2 text-decoration-none" asp-area="" asp-controller="Trips" asp-action="Plan"><span class="brand-mark">M</span><span>musafir<span class="brand-period">.</span></span></a>
                 <div><div class="ms-eyebrow mb-3">Keep your journey close</div><h1 class="display-5">Your next journey starts with a plan.</h1><p class="mt-3 mb-0">Keep your routes and saved itineraries together, and return to your plans whenever you need them.</p></div>
                 <div class="small">Plan thoughtfully. Travel freely.</div>
             </aside>
@@ -41,7 +41,7 @@
                     <button id="login-submit" type="submit" class="btn btn-mz w-100 py-3">Sign in <i class="bi bi-arrow-right ms-1"></i></button>
                 </form>
                 <p class="small text-center mt-4 mb-0">New to Musafir? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
-                <p class="small text-center mt-2 mb-0"><a class="ms-muted" asp-area="" asp-controller="Home" asp-action="Index">Return to Musafir home</a></p>
+                <p class="small text-center mt-2 mb-0"><a class="ms-muted" asp-area="" asp-controller="Trips" asp-action="Plan">Return to Musafir home</a></p>
             </section>
         </div>
     </main>

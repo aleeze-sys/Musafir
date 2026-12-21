@@ -5,45 +5,42 @@
 <link rel="stylesheet" href="~/css/musafir-routes.css" asp-append-version="true" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <div class="mz ms-plan-page">
-    <section class="container mz-page-head ms-plan-heading">
-        <div class="ms-eyebrow">Your journey, your way</div>
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
-            <div><h1 class="ms-display mt-2">Find the best way to <span class="musafir-editorial">get there.</span></h1>
-                <p class="text-mz-muted mb-0">Compare bus, rail, flight and private-car options across each leg of your Pakistan journey.</p></div>
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-                <a class="btn btn-mz-soft" asp-controller="Trips" asp-action="Compare"><i class="bi bi-bookmark me-1"></i>Saved trips</a>
-            }
-            else
-            {
-                <a class="btn btn-mz-soft" asp-controller="Home" asp-action="Index">Back to home</a>
-            }
-        </div>
-    </section>
+    
 
-    @if (!string.IsNullOrWhiteSpace(ViewBag.LastTripTitle as string))
-    {
-        <div class="container mb-3"><div class="ms-card p-3 small">Your last saved itinerary: <strong>@ViewBag.LastTripTitle</strong> <a class="ms-2" asp-controller="Trips" asp-action="Compare">View saved trips</a></div></div>
-    }
+    
 
-    <div class="container pb-5" id="trip-planner"
+    <div id="trip-planner"
          data-cities-url="@Url.Action("Cities", "Trips")"
          data-find-url="@Url.Action("FindRoutes", "Trips")"
          data-save-url="@Url.Action("Save", "Trips")">
         @Html.AntiForgeryToken()
-        <section class="ms-card ms-planner-panel p-3 p-lg-4 mb-4">
-            <div class="row g-3 align-items-end">
-                <div class="col-md-5"><label class="mz-label" for="trip-origin">From</label><select id="trip-origin" class="form-select" required><option value="">Loading cities...</option></select></div>
-                <div class="col-md-1 d-flex justify-content-center"><button type="button" class="btn btn-mz-soft ms-swap-button" id="swap-trip-cities" aria-label="Swap origin and destination" title="Swap cities"><i class="bi bi-arrow-left-right"></i></button></div>
-                <div class="col-md-5"><label class="mz-label" for="trip-destination">To</label><select id="trip-destination" class="form-select" required><option value="">Select destination</option></select></div>
-                <div class="col-md-1"></div>
-                <div class="col-sm-6 col-lg-3"><label class="mz-label" for="trip-date">Travel date</label><input type="date" id="trip-date" class="form-control" /></div>
-                <div class="col-sm-6 col-lg-2"><label class="mz-label" for="trip-travellers">Travellers</label><input type="number" id="trip-travellers" class="form-control" min="1" max="12" value="1" /></div>
-                <div class="col-lg-7"><div class="d-flex flex-wrap align-items-center gap-2"><button type="button" class="btn btn-mz-soft btn-sm" id="add-trip-stop"><i class="bi bi-plus-lg me-1"></i>Add a stop</button><div id="trip-stops" class="d-flex flex-column gap-2 flex-grow-1"></div></div></div>
-            </div>
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 pt-3 border-top">
-                <p id="planner-message" class="small text-mz-muted mb-0" role="status">Loading available cities...</p>
-                <div class="d-flex flex-wrap gap-2">
+        <header class="plan-bar">
+            <a class="plan-logo" asp-controller="Home" asp-action="Index"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" stroke="#962313" stroke-width="1.5"></circle>
+          <path d="M16 5L19.5 13.5L27 16L19.5 18.5L16 27L12.5 18.5L5 16L12.5 13.5L16 5Z" fill="#962313"></path>
+          <circle cx="16" cy="16" r="2.2" fill="#FCF9F6"></circle>
+        </svg><span>musafir<b>.</b></span></a>
+            <div class="plan-field"><label class="mz-label" for="trip-origin">From</label><select id="trip-origin" class="form-select" required><option value="">Loading cities...</option></select></div>
+            <button type="button" class="btn btn-mz-soft" id="swap-trip-cities" aria-label="Swap origin and destination" title="Swap cities">⇄</button>
+            <div class="plan-field"><label class="mz-label" for="trip-destination">To</label><select id="trip-destination" class="form-select" required><option value="">Select destination</option></select></div>
+            <div class="plan-field"><label class="mz-label" for="trip-date">Travel date</label><input type="date" id="trip-date" class="form-control" /></div>
+            <div class="plan-field"><label class="mz-label" for="trip-travellers">Travellers</label><input type="number" id="trip-travellers" class="form-control" min="1" max="12" value="1" /></div>
+            <button type="button" class="btn btn-mz" id="find-routes" disabled>Find routes</button>
+            <button type="button" class="btn btn-mz-soft" id="add-trip-stop">Add stop</button>
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a class="btn btn-mz-soft" asp-area="Identity" asp-page="/Account/Login">Sign in</a>
+            }
+        </header>
+        <div id="trip-results">
+            <div class="rt-layout">
+                <div class="plan-panel">
+                    @if (!string.IsNullOrWhiteSpace(ViewBag.LastTripTitle as string))
+    {
+        <div class="mb-3"><div class="ms-card p-3 small">Your last saved itinerary: <strong>@ViewBag.LastTripTitle</strong> <a class="ms-2" asp-controller="Trips" asp-action="Compare">View saved trips</a></div></div>
+    }
+                                        <div id="trip-stops" class="d-flex flex-column gap-2 my-2"></div>
+                    <p id="planner-message" class="small text-mz-muted" role="status">Loading available cities...</p>
                     @if (User.Identity?.IsAuthenticated == true)
                     {
                         <button type="button" class="btn btn-mz-soft d-none" id="save-trip"><i class="bi bi-bookmark me-1"></i>Save trip</button>
@@ -52,17 +49,35 @@
                     {
                         <a class="btn btn-mz-soft d-none" id="save-trip-guest" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@(Context.Request.Path.ToString() + Context.Request.QueryString.ToString())">Sign in to save</a>
                     }
-                    <button type="button" class="btn btn-mz" id="find-routes" disabled><i class="bi bi-search me-1"></i>Find best routes</button>
+                    <div id="trip-routes"></div>
+                    <div id="trip-stays" class="rt-stays" data-stays-url="@Url.Action("Hotels", "Explore")"></div>
+                    <section class="plan-explore">
+                        <p><strong>Explore</strong> <a asp-controller="Explore" asp-action="Attractions">Explore all</a></p>
+                        <a href="@Url.Action("Plan", "Trips", new { dest = "Hunza", origin = "Lahore" })"><img src="~/images/place-fallback.svg" data-place="Hunza" alt="" />Hunza Valley</a>
+                        <a href="@Url.Action("Plan", "Trips", new { dest = "Swat", origin = "Lahore" })"><img src="~/images/place-fallback.svg" data-place="Swat" alt="" />Kalam, Swat</a>
+                    </section>
                 </div>
+                <div class="rt-map-wrap"><div class="map-toggle"><span>Transport</span><a id="to-hotels" asp-controller="Explore" asp-action="Stays">Hotels</a></div><div id="rt-map" aria-label="Interactive route map"></div></div>
             </div>
-        </section>
-        <div id="trip-results" class="d-none">
-            <div class="rt-layout"><div><div id="trip-routes"></div><div id="trip-stays" class="rt-stays" data-stays-url="@Url.Action("Hotels", "Explore")"></div></div><div class="rt-map-wrap"><div id="rt-map" aria-label="Interactive route map"></div></div></div>
         </div>
     </div>
 </div>
+
 @section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     <script src="~/js/musafir-routes.js" asp-append-version="true"></script>
     <script src="~/js/musafir-planner.js" asp-append-version="true"></script>
+    <script>
+        // After signing in to save, return to the same from/to search
+        // Map toggle: open Hotels for the chosen destination
+        $('#to-hotels').on('click', function () {
+            const name = $('#trip-destination').val() ? $('#trip-destination option:selected').text().split(' · ')[0] : '';
+            if (name) this.href = '@Url.Action("Stays", "Explore")?city=' + encodeURIComponent(name);
+        });
+        $('#save-trip-guest').on('click', function () {
+            const city = id => encodeURIComponent($(id + ' option:selected').text().split(' · ')[0]);
+            const back = '@Url.Action("Plan", "Trips")?origin=' + city('#trip-origin') + '&dest=' + city('#trip-destination');
+            this.href = '@Url.Page("/Account/Login", new { area = "Identity" })?returnUrl=' + encodeURIComponent(back);
+        });
+    </script>
 }

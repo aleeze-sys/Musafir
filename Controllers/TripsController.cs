@@ -53,6 +53,11 @@ namespace musafir.Controllers
             return Json(cities);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int tripId) =>
+            await _trips.DeleteForUserAsync(tripId, CurrentUserId()) ? Ok() : NotFound();
+
         [HttpGet]
         public async Task<IActionResult> Mine()
         {

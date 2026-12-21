@@ -1,4 +1,4 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;
@@ -167,7 +167,7 @@ public sealed class TravelDataService
             var known = result.Select(x => x.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
             result = result.Concat(curated.Where(x => !known.Contains(x.Name))).ToList();
         }
-        var enriched = await AddImagesAsync(result, ct);
+        var enriched = await AddImagesAsync(city, result, ct);
         _cache.Set(key, enriched, TimeSpan.FromHours(18));
         return enriched;
     }
@@ -285,10 +285,12 @@ public sealed class TravelDataService
 
         var unique = list.GroupBy(x => x.Name, StringComparer.OrdinalIgnoreCase).Select(g => g.First())
             .OrderByDescending(x => x.Stars ?? 0).ThenBy(x => x.Name).Take(60).ToList();
+        // one city photo, used when a stay has none of its own
+        var cityPhoto = (await _images.GetAsync(city.Name, ct))?.Url;
         var enriched = await Task.WhenAll(unique.Select(async stay =>
         {
             var image = stay.ImageUrl;
-            if (string.IsNullOrWhiteSpace(image)) image = (await _images.GetAsync(stay.Name, ct))?.Url;
+            if (string.IsNullOrWhiteSpace(image)) image = cityPhoto;
             return stay with { ImageUrl = image ?? "/images/place-fallback.svg" };
         }));
         _cache.Set(key, enriched, TimeSpan.FromHours(18));
@@ -303,11 +305,12 @@ public sealed class TravelDataService
         return results;
     }
 
-    private async Task<IReadOnlyList<NearbyPlace>> AddImagesAsync(IReadOnlyList<NearbyPlace> places, CancellationToken ct)
+    private async Task<IReadOnlyList<NearbyPlace>> AddImagesAsync(City city, IReadOnlyList<NearbyPlace> places, CancellationToken ct)
     {
+        var cityPhoto = (await _images.GetAsync(city.Name, ct))?.Url;
         var tasks = places.Select(async place =>
         {
-            var image = (await _images.GetAsync(place.Name, ct))?.Url ?? "/images/place-fallback.svg";
+            var image = (await _images.GetAsync(place.Name, ct))?.Url ?? cityPhoto ?? "/images/place-fallback.svg";
             return place with { ImageUrl = image };
         });
         return await Task.WhenAll(tasks);

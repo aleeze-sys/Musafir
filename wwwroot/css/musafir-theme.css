@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap");
+﻿@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap");
 
 :root {
     --musafir-primary: #962313;
@@ -106,3 +106,68 @@ button { cursor: pointer; }
 .ms-password-wrap .form-control { padding-right: 52px; }
 .ms-password-toggle { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); border: 0; border-radius: 6px; background: transparent; color: var(--musafir-muted); padding: 8px; }
 @media (max-width: 767.98px) { .ms-auth-layout { grid-template-columns: 1fr; } .ms-auth-art { display: none; } }
+
+/* left tab rail */
+.app-rail { position: fixed; inset: 0 auto 0 0; width: 76px; z-index: 1000; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; overflow-y: auto; background: #fff; border-right: 1px solid var(--musafir-line); }
+.app-rail a, .app-rail button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: none; font-size: 11px; color: var(--musafir-muted); text-decoration: none; }
+.app-rail a.on { color: var(--musafir-primary); font-weight: 700; }
+.app-main { margin-left: 76px; min-height: 100vh; }
+/* route results: top search bar, 460px panel, map */
+.plan-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--musafir-line); }
+.plan-field { flex: 1 1 140px; }
+.ms-plan-page .rt-layout { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 0; align-items: start; }
+.plan-panel { min-width: 0; padding: 20px; border-right: 1px solid var(--musafir-line); }
+.ms-plan-page .rt-map-wrap { position: sticky; top: 0; height: 100vh; }
+.ms-plan-page #rt-map { height: 100%; background: var(--musafir-surface-low); }
+/* sign in / sign up: centred card */
+.ms-auth-layout { width: min(448px, 100%); grid-template-columns: minmax(0, 1fr); }
+.ms-auth-art { display: none; }
+/* saved trips, explore, weather: headings and cards */
+.ms-page .ms-card, .ms-saved-page .ms-card { border: 1px solid var(--musafir-line); border-radius: 12px; box-shadow: none; }
+@media (max-width: 991px) {
+  .ms-plan-page .rt-layout { grid-template-columns: minmax(0, 1fr); }
+  .ms-plan-page .rt-map-wrap { position: static; height: 360px; }
+}
+
+/* fonts as in Stitch: Inter Tight headings, Inter text, serif accent only */
+body, input, select, button, textarea, .form-control, .form-select, .btn { font-family: "Inter", sans-serif; }
+h1, h2, h3, h4, h5, h6, .ms-display { font-family: "Inter Tight", sans-serif; font-weight: 800; }
+.musafir-editorial { font-family: "Instrument Serif", serif; font-weight: 400; }
+.rt-price, .rt-step-fare { font-family: "Red Hat Mono", monospace; font-variant-numeric: tabular-nums; }
+.material-symbols-outlined { font-family: "Material Symbols Outlined"; }
+.plan-logo { display: flex; align-items: center; gap: 8px; align-self: center; font: 800 22px "Inter Tight", sans-serif; color: var(--musafir-ink); text-decoration: none; }
+.plan-logo b { color: var(--musafir-primary); }
+.map-toggle { position: absolute; top: 16px; left: 56px; z-index: 1000; display: flex; gap: 4px; padding: 4px; background: #fff; border-radius: 999px; box-shadow: var(--musafir-shadow); }
+.map-toggle > * { padding: 6px 16px; border-radius: 999px; color: var(--musafir-ink); text-decoration: none; }
+.map-toggle span { background: var(--musafir-primary); color: #fff; }
+.plan-explore a { display: block; margin-bottom: 8px; }
+.plan-explore p a { display: inline; float: right; }
+.plan-explore img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; margin-right: 12px; }
+
+/* one header across the top on Plan: logo left, search centre, sign in right */
+body:has(.plan-bar) .app-rail { padding-top: 92px; }
+body:has(.plan-bar) .app-rail > a:first-child, body:has(.plan-bar) .app-rail > a.mt-auto { display: none; }
+.plan-bar { position: sticky; top: 0; z-index: 1100; margin-left: -76px; height: 80px; flex-wrap: nowrap; align-items: center; gap: 8px; overflow-x: auto; }
+.plan-bar .plan-field { min-width: 110px; }
+.plan-bar .mz-label { font-size: 11px; margin: 0; }
+.plan-bar .btn, .plan-bar .form-control, .plan-bar .form-select { min-height: 36px; padding-block: 4px; white-space: nowrap; }
+.plan-bar > a.btn:last-child { margin-left: auto; }
+.ms-plan-page .rt-map-wrap { top: 80px; height: calc(100vh - 80px); }
+
+/* Plan header: fixed height, no inner scrollbar */
+.plan-bar { height: 96px; padding-block: 8px; overflow-y: hidden; }
+.plan-bar .btn, .plan-bar .form-control, .plan-bar .form-select { height: 40px; min-height: 0 !important; }
+body:has(.plan-bar) .app-rail { padding-top: 108px; }
+.ms-plan-page .rt-map-wrap { top: 96px; height: calc(100vh - 96px); }
+
+/* page headings as in Stitch: Inter Tight, 32px, no serif accent */
+.ms-page .ms-display, .ms-saved-page .ms-display, .ms-plan-page .ms-display { font: 800 32px/38px "Inter Tight", sans-serif; letter-spacing: -.4px; }
+.ms-page .ms-display .musafir-editorial, .ms-saved-page .ms-display .musafir-editorial { font: inherit; color: inherit; }
+/* profile icon, top right */
+.profile-menu { position: fixed; top: 20px; right: 20px; z-index: 1200; }
+.profile-menu summary { list-style: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--musafir-primary); color: #fff; font-weight: 700; }
+.profile-menu summary::-webkit-details-marker { display: none; }
+.profile-menu > div { position: absolute; right: 0; top: 48px; width: 230px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--musafir-line); border-radius: 12px; box-shadow: var(--musafir-shadow); }
+.profile-menu small { color: var(--musafir-muted); overflow-wrap: anywhere; }
+.profile-menu a, .profile-menu button { display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--musafir-ink); text-decoration: none; }
+.plan-bar { padding-right: 76px; }
