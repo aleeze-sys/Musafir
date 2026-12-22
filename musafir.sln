@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36221.1 d17.14
+VisualStudioVersion = 17.14.36221.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "musafir", "musafir.csproj", "{12BC8039-6C11-4A57-B325-B2BF1E429730}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "musafir.Tests", "musafir.Tests\musafir.Tests.csproj", "{36718A1C-8BA9-9888-7F8F-5B56F54E751C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{12BC8039-6C11-4A57-B325-B2BF1E429730}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{12BC8039-6C11-4A57-B325-B2BF1E429730}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{12BC8039-6C11-4A57-B325-B2BF1E429730}.Release|Any CPU.Build.0 = Release|Any CPU
+		{36718A1C-8BA9-9888-7F8F-5B56F54E751C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36718A1C-8BA9-9888-7F8F-5B56F54E751C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36718A1C-8BA9-9888-7F8F-5B56F54E751C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36718A1C-8BA9-9888-7F8F-5B56F54E751C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

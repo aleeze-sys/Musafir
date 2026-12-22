@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using musafir.Data;
+using musafir.Middleware;
 using musafir.Repositories;
 using musafir.Repositories.Interfaces;
 using musafir.Models;
@@ -73,8 +74,14 @@ namespace musafir
                 app.UseHsts();
             }
 
+            // Custom middleware: runs first so every response (even errors and redirects) carries the security headers.
+            app.UseSecurityHeaders();
+
             app.UseHttpsRedirection();
             app.UseStaticFiles();
+
+            // Custom middleware: after static files so only real page/API requests are timed and logged.
+            app.UseRequestTiming();
 
             app.UseRouting();
             app.UseSession();

@@ -12,6 +12,12 @@
     <Content Remove="NewFolder1\**" />
     <EmbeddedResource Remove="NewFolder1\**" />
     <None Remove="NewFolder1\**" />
+	  <Compile Remove="musafir.Tests\**" />
+<Content Remove="musafir.Tests\**" />
+<EmbeddedResource Remove="musafir.Tests\**" />
+<None Remove="musafir.Tests\**" />	  <Content Remove="musafir.Tests\**" />
+	  <EmbeddedResource Remove="musafir.Tests\**" />
+	  
   </ItemGroup>
 
   <ItemGroup>
@@ -31,6 +37,10 @@
 
   <ItemGroup>
     <Folder Include="Data\Transport\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="musafir.Tests\musafir.Tests.csproj" />
   </ItemGroup>
 
 </Project>

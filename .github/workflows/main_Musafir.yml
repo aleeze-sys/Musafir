@@ -18,8 +18,12 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      # The deploy steps below only run if every unit test passes.
+      - name: Run unit tests
+        run: dotnet test musafir.Tests/musafir.Tests.csproj -c Release
+
       - name: Publish Self-Contained Linux App
-        run: dotnet publish -c Release -r linux-x64 --self-contained true -o ./publish
+        run: dotnet publish musafir.csproj -c Release -r linux-x64 --self-contained true -o ./publish
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3

@@ -69,7 +69,7 @@ namespace musafir.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Save(SaveTripRequest request)
         {
-            var (error, stopIds) = ValidateItinerary(request);
+            var (error, stopIds) = ItineraryValidator.Validate(request);
             if (error != null) return BadRequest(new { message = error });
 
             var neededIds = stopIds.Append(request.OriginCityId).Append(request.DestinationCityId);
@@ -101,7 +101,7 @@ namespace musafir.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> FindRoutes(SaveTripRequest request)
         {
-            var (error, stopIds) = ValidateItinerary(request);
+            var (error, stopIds) = ItineraryValidator.Validate(request);
             if (error != null) return BadRequest(new { message = error });
 
             var ids = new List<int> { request.OriginCityId };
@@ -204,34 +204,6 @@ namespace musafir.Controllers
                 GoogleUrl = BookingLinks.GoogleHotels(destName)
             };
             return result;
-        }
-
-        private static (string? Error, List<int> StopIds) ValidateItinerary(SaveTripRequest request)
-        {
-            var stopIds = new List<int>();
-            if (request.OriginCityId <= 0 || request.DestinationCityId <= 0)
-                return ("Choose a starting city and a destination.", stopIds);
-            if (request.OriginCityId == request.DestinationCityId)
-                return ("The destination must be a different city.", stopIds);
-
-            var stopValues = (request.StopCityIds ?? "")
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-            if (stopValues.Length > 3)
-                return ("You can add up to three intermediate stops.", stopIds);
-
-            foreach (var value in stopValues)
-            {
-                if (!int.TryParse(value, out var id) || id <= 0)
-                    return ("Choose a valid city for every intermediate stop.", stopIds);
-                stopIds.Add(id);
-            }
-            if (stopIds.Distinct().Count() != stopIds.Count)
-                return ("A city can only appear once in the itinerary.", stopIds);
-            if (request.Travellers < 1 || request.Travellers > 12)
-                return ("Travellers must be between 1 and 12.", stopIds);
-            if (stopIds.Contains(request.OriginCityId) || stopIds.Contains(request.DestinationCityId))
-                return ("A stop cannot be the same as the start or the destination.", stopIds);
-            return (null, stopIds);
         }
 
         private static string Trim(string s, int max) => s.Length <= max ? s : s[..max];
